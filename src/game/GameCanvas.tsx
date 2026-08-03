@@ -27,12 +27,7 @@ export function GameCanvas({ initialPosition }: GameCanvasProps) {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
       },
-      scene: [TerraceScene],
-      callbacks: {
-        postBoot: (bootedGame) => {
-          bootedGame.scene.start("terrace", initialPositionRef.current);
-        },
-      },
+      scene: [new TerraceScene(initialPositionRef.current)],
     });
 
     return () => {

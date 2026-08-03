@@ -13,18 +13,19 @@ export class TerraceScene extends Phaser.Scene {
   private facing: Facing = "down";
   private lastEmittedTile = "";
 
-  constructor() {
+  constructor(private readonly initialPosition: PlayerPosition) {
     super("terrace");
   }
 
-  create(position?: PlayerPosition) {
+  create() {
     this.cameras.main.setBackgroundColor("#102925");
     this.cameras.main.setBounds(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
     this.drawTerrace();
 
-    const start = position ?? { x: 384, y: 320, facing: "down" as const };
+    const start = this.initialPosition;
     this.facing = start.facing;
     this.player = this.createPlayer(start.x, start.y);
+    this.syncPlayerPositionAttribute();
     this.cameras.main.startFollow(this.player, true, 0.08, 0.08);
     this.cameras.main.setZoom(1.15);
 
@@ -71,11 +72,22 @@ export class TerraceScene extends Phaser.Scene {
     if (tileKey === this.lastEmittedTile) return;
 
     this.lastEmittedTile = tileKey;
-    gameEvents.emit("playerPosition", {
+    const position = {
       x: Math.round(this.player.x),
       y: Math.round(this.player.y),
       facing: this.facing,
-    });
+    };
+    this.syncPlayerPositionAttribute();
+    gameEvents.emit("playerPosition", position);
+  }
+
+  private syncPlayerPositionAttribute() {
+    const gameContainer = this.game.canvas.parentElement;
+    if (!gameContainer) return;
+
+    gameContainer.dataset.playerX = String(Math.round(this.player.x));
+    gameContainer.dataset.playerY = String(Math.round(this.player.y));
+    gameContainer.dataset.playerFacing = this.facing;
   }
 
   private createPlayer(x: number, y: number) {

@@ -1,26 +1,41 @@
-import { v } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import { clampPlayerPosition } from "../src/domain/gameRules";
 import { mutation, query } from "./_generated/server";
+import { facingValidator, gameSaveValidator } from "./model/validators";
 
-const facingValidator = v.union(
-  v.literal("up"),
-  v.literal("down"),
-  v.literal("left"),
-  v.literal("right"),
-);
+const MAX_PLAYER_KEY_LENGTH = 128;
+
+function validatePlayerKey(playerKey: string) {
+  if (playerKey.length === 0 || playerKey.length > MAX_PLAYER_KEY_LENGTH) {
+    throw new ConvexError({ code: "INVALID_PLAYER_KEY", message: "Invalid player key" });
+  }
+}
+
+function validatePositionCoordinate(value: number) {
+  if (!Number.isFinite(value)) {
+    throw new ConvexError({ code: "INVALID_POSITION", message: "Position must be finite" });
+  }
+}
 
 export const load = query({
   args: { playerKey: v.string() },
-  handler: async (ctx, { playerKey }) =>
-    await ctx.db
+  returns: v.union(gameSaveValidator, v.null()),
+  handler: async (ctx, { playerKey }) => {
+    validatePlayerKey(playerKey);
+
+    return await ctx.db
       .query("gameSaves")
       .withIndex("by_player_key", (q) => q.eq("playerKey", playerKey))
-      .unique(),
+      .unique();
+  },
 });
 
 export const ensure = mutation({
   args: { playerKey: v.string() },
+  returns: v.id("gameSaves"),
   handler: async (ctx, { playerKey }) => {
+    validatePlayerKey(playerKey);
+
     const existing = await ctx.db
       .query("gameSaves")
       .withIndex("by_player_key", (q) => q.eq("playerKey", playerKey))
@@ -55,18 +70,28 @@ export const updatePosition = mutation({
     y: v.number(),
     facing: facingValidator,
   },
+  returns: v.null(),
   handler: async (ctx, { playerKey, x, y, facing }) => {
+    validatePlayerKey(playerKey);
+    validatePositionCoordinate(x);
+    validatePositionCoordinate(y);
+
     const save = await ctx.db
       .query("gameSaves")
       .withIndex("by_player_key", (q) => q.eq("playerKey", playerKey))
       .unique();
 
-    if (!save) throw new Error("Save not found");
+    if (!save) {
+      throw new ConvexError({ code: "SAVE_NOT_FOUND", message: "Save not found" });
+    }
     const player = clampPlayerPosition({ x, y, facing });
 
     await ctx.db.patch(save._id, {
       player,
+      revision: save.revision + 1,
       updatedAt: Date.now(),
     });
+
+    return null;
   },
 });

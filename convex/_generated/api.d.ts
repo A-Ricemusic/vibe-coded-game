@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as model_validators from "../model/validators.js";
 import type * as saves from "../saves.js";
 
 import type {
@@ -17,6 +18,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  "model/validators": typeof model_validators;
   saves: typeof saves;
 }>;
 

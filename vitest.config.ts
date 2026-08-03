@@ -2,8 +2,13 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    environment: "node",
-    include: ["src/**/*.test.ts"],
+    environment: "edge-runtime",
+    include: ["src/**/*.test.ts", "convex/**/*.test.ts"],
+    server: {
+      deps: {
+        inline: ["convex-test"],
+      },
+    },
     coverage: {
       reporter: ["text", "html"],
     },
