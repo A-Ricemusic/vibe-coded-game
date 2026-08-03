@@ -1,4 +1,4 @@
-import type { Facing } from "../game/events";
+import type { Facing, PlayerPosition } from "../game/events";
 
 export const WORLD_BOUNDS = {
   minX: 48,
@@ -19,6 +19,44 @@ export type DayState = {
   stamina: number;
   plots: readonly PlotState[];
 };
+
+export type MovementInput = {
+  horizontal: number;
+  vertical: number;
+};
+
+export function movePlayer(
+  position: PlayerPosition,
+  input: MovementInput,
+  distance: number,
+): PlayerPosition {
+  if (
+    !Number.isFinite(input.horizontal) ||
+    !Number.isFinite(input.vertical) ||
+    !Number.isFinite(distance)
+  ) {
+    return position;
+  }
+  const inputLength = Math.hypot(input.horizontal, input.vertical);
+  if (inputLength === 0 || distance <= 0) return position;
+
+  const horizontal = input.horizontal / inputLength;
+  const vertical = input.vertical / inputLength;
+  const facing =
+    Math.abs(horizontal) > Math.abs(vertical)
+      ? horizontal < 0
+        ? "left"
+        : "right"
+      : vertical < 0
+        ? "up"
+        : "down";
+
+  return {
+    x: Math.max(WORLD_BOUNDS.minX, Math.min(WORLD_BOUNDS.maxX, position.x + horizontal * distance)),
+    y: Math.max(WORLD_BOUNDS.minY, Math.min(WORLD_BOUNDS.maxY, position.y + vertical * distance)),
+    facing,
+  };
+}
 
 export function clampPlayerPosition(position: { x: number; y: number; facing: Facing }) {
   return {
