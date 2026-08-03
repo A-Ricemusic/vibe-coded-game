@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "plugins": ["typescript", "react", "react-perf", "import"],
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "ignorePatterns": ["convex/_generated/**", "dist/**", ".convex/**"],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "no-unused-vars": "error",
+    "no-debugger": "error",
+    "no-eval": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-key": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/main.tsx"],
+      "rules": {
+        "import/no-unassigned-import": "off"
+      }
+    },
+    {
+      "files": ["convex/**/*.ts"],
+      "rules": {
+        "no-underscore-dangle": "off"
+      }
+    }
+  ]
+}

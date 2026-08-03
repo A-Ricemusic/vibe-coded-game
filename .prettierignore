@@ -1,0 +1,6 @@
+convex/_generated
+.agents
+.claude
+skills-lock.json
+dist
+coverage
