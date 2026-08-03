@@ -4,10 +4,24 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FISH_CATALOG, generateEncounterPhrase } from "../../fishing";
 import { gameEvents } from "../events";
-import { FishingOverlay, type FishingContext, type FishingGateway } from "./FishingOverlay";
+import { worldEvents } from "../world/worldEvents";
+import {
+  FishingOverlay,
+  type FishingContext,
+  type FishingDockTarget,
+  type FishingGateway,
+} from "./FishingOverlay";
 import { loadFishingSession } from "./session";
 
 const ignoreSnapshot = () => undefined;
+const TERRACE_DOCK = {
+  areaId: "mosslight_terrace",
+  dockId: "terrace_pond_dock",
+  habitatId: "terrace_pond",
+  label: "Terrace Pond",
+  x: 952,
+  y: 590,
+} as const;
 
 function pendingGateway() {
   const startFishing = vi.fn<FishingGateway["startFishing"]>(
@@ -76,7 +90,11 @@ function resolvedGateway(biteDelayMs = 1_000) {
   } satisfies FishingGateway;
 }
 
-function renderOverlay(gateway: FishingGateway, context: FishingContext = idleContext()) {
+function renderOverlay(
+  gateway: FishingGateway,
+  context: FishingContext = idleContext(),
+  dock: FishingDockTarget = TERRACE_DOCK,
+) {
   return render(
     <FishingOverlay
       playerKey="browser-player"
@@ -84,6 +102,7 @@ function renderOverlay(gateway: FishingGateway, context: FishingContext = idleCo
       gateway={gateway}
       collection={undefined}
       context={context}
+      dock={dock}
       onSnapshot={ignoreSnapshot}
     />,
   );
@@ -166,6 +185,7 @@ async function enterInvitation(gateway: FishingGateway) {
 describe("FishingOverlay integration", () => {
   beforeEach(() => {
     localStorage.clear();
+    worldEvents.clearTransientState();
     gameEvents.emit("fishingEdgeChanged", { inRange: false });
     Object.defineProperty(navigator, "getGamepads", {
       configurable: true,
@@ -200,6 +220,31 @@ describe("FishingOverlay integration", () => {
     expect(gateway.startFishing).toHaveBeenCalledWith(
       expect.objectContaining({ invitation: "skim", habitatId: "terrace_pond" }),
     );
+  });
+
+  it("starts an encounter with the exact active world dock habitat", async () => {
+    const gateway = pendingGateway();
+    const reedDock = {
+      areaId: "reedwake_crossing",
+      dockId: "reed_channels_dock",
+      habitatId: "reed_channels",
+      label: "Reed Channels",
+      x: 372,
+      y: 414,
+    } as const;
+    renderOverlay(gateway, idleContext(), reedDock);
+    await act(() => {
+      worldEvents.emit("fishingEdgeChanged", { ...reedDock, inRange: true });
+    });
+    fireEvent.click(screen.getByRole("button", { name: /listen to the pond/i }));
+    fireEvent.keyDown(window, { code: "Space" });
+    fireEvent.keyDown(window, { code: "Space" });
+    await act(async () => undefined);
+
+    expect(gateway.startFishing).toHaveBeenCalledWith(
+      expect.objectContaining({ habitatId: "reed_channels" }),
+    );
+    expect(screen.getByRole("dialog").dataset.fishingHabitatId).toBe("reed_channels");
   });
 
   it("restores a dock-proximity event emitted before the overlay subscribes", () => {

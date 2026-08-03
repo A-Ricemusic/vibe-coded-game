@@ -1,15 +1,32 @@
 import { useEffect, useRef } from "react";
 import * as Phaser from "phaser";
-import { TerraceScene } from "./scenes/TerraceScene";
-import type { PlayerPosition } from "./events";
+import { WorldScene } from "./scenes/WorldScene";
+import { createWorldSceneOptions, type GameCanvasWorldProps } from "./world/sceneOptions";
 
-type GameCanvasProps = {
-  initialPosition: PlayerPosition;
-};
+export type GameCanvasProps = GameCanvasWorldProps;
 
-export function GameCanvas({ initialPosition }: GameCanvasProps) {
+const EMPTY_WORLD_FLAGS: readonly string[] = [];
+
+export function GameCanvas({
+  initialPosition,
+  initialAreaId = "mosslight_terrace",
+  initialSpawnId,
+  day = 1,
+  worldFlags = EMPTY_WORLD_FLAGS,
+  reducedMotion = false,
+}: GameCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const initialPositionRef = useRef(initialPosition);
+  const initialWorldRef = useRef(
+    createWorldSceneOptions({
+      initialPosition,
+      initialAreaId,
+      initialSpawnId,
+      day,
+      worldFlags,
+      reducedMotion,
+    }),
+  );
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -27,7 +44,9 @@ export function GameCanvas({ initialPosition }: GameCanvasProps) {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
       },
-      scene: [new TerraceScene(initialPositionRef.current)],
+      scene: [
+        new WorldScene({ ...initialWorldRef.current, initialPosition: initialPositionRef.current }),
+      ],
     });
 
     return () => {
@@ -37,6 +56,6 @@ export function GameCanvas({ initialPosition }: GameCanvasProps) {
   }, []);
 
   return (
-    <div ref={containerRef} className="game-canvas" aria-label="Mosslight Terrace game world" />
+    <div ref={containerRef} className="game-canvas" aria-label="Mosslight living game world" />
   );
 }

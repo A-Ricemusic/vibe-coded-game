@@ -716,3 +716,370 @@ code {
     transition: none;
   }
 }
+
+.region-subtitle {
+  max-width: 48rem;
+  margin: 10px 0 0;
+  color: #9fc1b2;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.wayfinder-trigger,
+.world-prompt button,
+.world-transition button,
+.wayfinder-heading button,
+.world-action-button,
+.world-direction {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgba(127, 224, 213, 0.42);
+  border-radius: 10px;
+  color: #fff4d9;
+  background: #123d39;
+  cursor: pointer;
+}
+
+.wayfinder-trigger {
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 12px;
+}
+
+.wayfinder-trigger:focus-visible,
+.world-prompt button:focus-visible,
+.world-transition button:focus-visible,
+.wayfinder-heading button:focus-visible,
+.world-action-button:focus-visible,
+.world-direction:focus-visible {
+  outline: 3px solid #f5d07c;
+  outline-offset: 2px;
+}
+
+.wayfinder-trigger:disabled,
+.world-prompt button:disabled,
+.world-action-button:disabled,
+.world-direction:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.world-prompt {
+  position: absolute;
+  z-index: 32;
+  bottom: 20px;
+  left: calc((100% - 250px) / 2);
+  display: flex;
+  width: min(560px, calc(100% - 290px));
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 12px 11px 16px;
+  border: 1px solid rgba(127, 224, 213, 0.6);
+  border-radius: 16px;
+  color: #fff4d9;
+  background: rgba(5, 29, 27, 0.95);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.38);
+  transform: translateX(-50%);
+}
+
+.world-prompt.locked {
+  border-color: rgba(229, 173, 101, 0.62);
+}
+
+.world-prompt > div {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.world-prompt span {
+  color: #7fe0d5;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.world-prompt strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.world-prompt button {
+  flex: 0 0 auto;
+  padding-inline: 14px;
+}
+
+.wayfinder-backdrop {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  display: grid;
+  overflow: auto;
+  place-items: center;
+  padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  background: rgba(3, 18, 17, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.wayfinder-panel {
+  width: min(760px, 100%);
+  padding: clamp(18px, 4vw, 34px);
+  border: 1px solid rgba(127, 224, 213, 0.4);
+  border-radius: 24px;
+  background: radial-gradient(circle at 85% 0, rgba(127, 224, 213, 0.15), transparent 42%), #0d2b28;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+
+.wayfinder-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.wayfinder-heading h2 {
+  margin: 0;
+  font:
+    700 clamp(2rem, 8vw, 4rem) / 1 "Fraunces",
+    Georgia,
+    serif;
+}
+
+.wayfinder-heading button {
+  flex: 0 0 auto;
+  padding-inline: 14px;
+}
+
+.wayfinder-guidance,
+.wayfinder-note {
+  color: #b8cfc2;
+  line-height: 1.65;
+}
+
+.wayfinder-regions {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wayfinder-regions li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  padding: 13px 15px;
+  border: 1px solid rgba(242, 231, 202, 0.14);
+  border-radius: 14px;
+  background: rgba(4, 24, 22, 0.66);
+}
+
+.wayfinder-regions li.current {
+  border-color: #f5d07c;
+  background: rgba(229, 173, 101, 0.1);
+}
+
+.wayfinder-regions li.locked {
+  filter: saturate(0.45);
+  opacity: 0.68;
+}
+
+.wayfinder-regions li > div {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.wayfinder-regions small,
+.wayfinder-state {
+  color: #9fc1b2;
+  font-size: 0.72rem;
+}
+
+.wayfinder-index {
+  color: #7fe0d5;
+  font-size: 0.72rem;
+}
+
+.wayfinder-state {
+  text-align: right;
+}
+
+.world-transition {
+  position: absolute;
+  z-index: 90;
+  inset: 0 250px 0 0;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #fff4d9;
+  background: rgba(4, 24, 22, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.world-transition strong {
+  font:
+    700 clamp(1.8rem, 5vw, 3rem) / 1 "Fraunces",
+    Georgia,
+    serif;
+}
+
+.world-transition p {
+  color: #c5dcd2;
+}
+
+.world-transition > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.world-transition button {
+  padding-inline: 14px;
+}
+
+.world-transition-error {
+  background: rgba(35, 21, 18, 0.94);
+}
+
+.mobile-world-controls {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .world-prompt {
+    bottom: 188px;
+    left: 50%;
+    width: min(560px, calc(100% - 28px));
+  }
+
+  .world-transition {
+    inset: 0 0 174px;
+  }
+}
+
+@media (max-width: 620px), (pointer: coarse) {
+  .mobile-world-controls {
+    position: fixed;
+    z-index: 75;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 14px;
+    pointer-events: none;
+  }
+
+  .mobile-world-controls button {
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  .world-dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 48px);
+    grid-template-rows: repeat(3, 48px);
+    gap: 4px;
+  }
+
+  .world-direction-up {
+    grid-area: 1 / 2;
+  }
+
+  .world-direction-left {
+    grid-area: 2 / 1;
+  }
+
+  .world-direction-down {
+    grid-area: 2 / 2;
+  }
+
+  .world-direction-right {
+    grid-area: 2 / 3;
+  }
+
+  .world-action-buttons {
+    display: flex;
+    align-items: end;
+    gap: 8px;
+  }
+
+  .world-action-button {
+    min-width: 70px;
+    padding-inline: 12px;
+  }
+
+  .world-prompt {
+    position: fixed;
+    right: 12px;
+    bottom: 176px;
+    left: 12px;
+    width: auto;
+    transform: none;
+  }
+
+  .world-transition {
+    position: fixed;
+    inset: 0;
+  }
+
+  .wayfinder-regions li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .wayfinder-state {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+@media (max-width: 420px) {
+  .world-prompt {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .world-prompt button {
+    width: 100%;
+  }
+
+  .wayfinder-heading {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .wayfinder-heading button {
+    align-self: end;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .world-prompt,
+  .wayfinder-panel,
+  .wayfinder-regions li,
+  .world-transition,
+  .mobile-world-controls button,
+  .wayfinder-trigger {
+    border-color: #fff;
+    color: #fff;
+    background-color: #051514;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wayfinder-backdrop,
+  .world-transition {
+    backdrop-filter: none;
+  }
+}

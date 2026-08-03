@@ -7,6 +7,17 @@ export const facingValidator = v.union(
   v.literal("right"),
 );
 
+export const playableAreaIdValidator = v.union(
+  v.literal("mosslight_terrace"),
+  v.literal("reedwake_crossing"),
+  v.literal("siltglass_conservatory"),
+);
+
+export const worldInteractionIdValidator = v.union(
+  v.literal("olo_intro"),
+  v.literal("glassway_marker"),
+);
+
 export const gameSaveFields = {
   playerKey: v.string(),
   schemaVersion: v.number(),
@@ -29,6 +40,12 @@ export const gameSaveFields = {
     }),
   ),
   beaconRelit: v.boolean(),
+  currentAreaId: v.optional(playableAreaIdValidator),
+  currentSpawnId: v.optional(v.string()),
+  worldRevision: v.optional(v.number()),
+  lastTransitionId: v.optional(v.string()),
+  lastTransitionFromAreaId: v.optional(playableAreaIdValidator),
+  lastTransitionPortalId: v.optional(v.string()),
   updatedAt: v.number(),
 };
 
@@ -253,4 +270,44 @@ export const habitatFishingProgressFields = {
   queuedDay: v.optional(v.number()),
   queuedWonderEligible: v.optional(v.boolean()),
   updatedAt: v.number(),
+};
+
+export const playerLocationFields = {
+  saveId: v.id("gameSaves"),
+  areaId: playableAreaIdValidator,
+  x: v.number(),
+  y: v.number(),
+  facing: facingValidator,
+  lastSpawnId: v.string(),
+  locationRevision: v.number(),
+  worldRevision: v.number(),
+  updatedAt: v.number(),
+};
+
+export const areaProgressFields = {
+  saveId: v.id("gameSaves"),
+  areaId: playableAreaIdValidator,
+  unlocked: v.boolean(),
+  restorationStage: v.number(),
+  oloIntroduced: v.boolean(),
+  glasswayTuned: v.boolean(),
+  unlockedAtDay: v.optional(v.number()),
+  lastVisitDay: v.number(),
+  updatedAt: v.number(),
+};
+
+export const worldTransitionReceiptFields = {
+  saveId: v.id("gameSaves"),
+  transitionId: v.string(),
+  fromAreaId: playableAreaIdValidator,
+  portalId: v.string(),
+  requestWorldRevision: v.number(),
+  resultAreaId: playableAreaIdValidator,
+  resultSpawnId: v.string(),
+  resultWorldRevision: v.number(),
+  resultX: v.number(),
+  resultY: v.number(),
+  resultFacing: facingValidator,
+  createdAt: v.number(),
+  expiresAt: v.number(),
 };

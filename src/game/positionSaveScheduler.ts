@@ -1,19 +1,19 @@
 import type { PlayerPosition } from "./events";
 
-type PositionSaveSchedulerOptions = {
-  save: (position: PlayerPosition) => Promise<void> | void;
+type PositionSaveSchedulerOptions<TPosition> = {
+  save: (position: TPosition) => Promise<void> | void;
   onError?: (error: unknown) => void;
   debounceMs?: number;
   maxWaitMs?: number;
 };
 
-export function createPositionSaveScheduler({
+export function createPositionSaveScheduler<TPosition = PlayerPosition>({
   save,
   onError,
   debounceMs = 500,
   maxWaitMs = 2_000,
-}: PositionSaveSchedulerOptions) {
-  let latestPosition: PlayerPosition | undefined;
+}: PositionSaveSchedulerOptions<TPosition>) {
+  let latestPosition: TPosition | undefined;
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
   let maxWaitTimer: ReturnType<typeof setTimeout> | undefined;
   let inFlightSave: Promise<void> | undefined;
@@ -50,7 +50,7 @@ export function createPositionSaveScheduler({
     }
   };
 
-  const push = (position: PlayerPosition) => {
+  const push = (position: TPosition) => {
     latestPosition = position;
 
     if (debounceTimer !== undefined) clearTimeout(debounceTimer);

@@ -801,6 +801,10 @@ export const startFishing = mutation({
 
     const save = await requireSave(ctx, args.playerKey);
     if (save.day !== args.day) fail("STALE_DAY", "Fishing day does not match the current save");
+    const currentAreaId = save.currentAreaId ?? "mosslight_terrace";
+    if (HABITAT_AREAS[args.habitatId] !== currentAreaId) {
+      fail("HABITAT_NOT_IN_CURRENT_AREA", "Fishing habitat does not belong to the current area");
+    }
 
     const now = Date.now();
     const existing = await ctx.db

@@ -18,6 +18,7 @@ import {
   type PhraseTranscript,
 } from "../../fishing";
 import { gameEvents } from "../events";
+import { worldEvents, type FishingEdgeState } from "../world/worldEvents";
 import {
   alignmentTarget,
   ActiveDurationClock,
@@ -70,12 +71,19 @@ export type FishingSnapshot = {
   canonicalOutcome: string;
 };
 
+export type FishingDockTarget = Omit<FishingEdgeState, "inRange"> & {
+  readonly label: string;
+  readonly x: number;
+  readonly y: number;
+};
+
 type FishingOverlayProps = {
   playerKey: string;
   day: number;
   gateway: FishingGateway;
   collection: FishingCollectionSummary | undefined;
   context: FishingContext | undefined;
+  dock: FishingDockTarget;
   onSnapshot: (snapshot: FishingSnapshot) => void;
 };
 
@@ -140,10 +148,15 @@ export function FishingOverlay({
   gateway,
   collection,
   context,
+  dock,
   onSnapshot,
 }: FishingOverlayProps) {
   const [state, dispatch] = useReducer(fishingReducer, undefined, createInitialFishingState);
-  const [inRange, setInRange] = useState(() => gameEvents.getFishingEdgeState()?.inRange ?? false);
+  const [inRange, setInRange] = useState(
+    () =>
+      worldEvents.getFishingEdgeState()?.dockId === dock.dockId ||
+      gameEvents.getFishingEdgeState()?.inRange === true,
+  );
   const [castRange, setCastRange] = useState<CastRange>("mid");
   const [invitation, setInvitation] = useState<InvitationMotion>("drift");
   const [tapTimes, setTapTimes] = useState<readonly number[]>([]);
@@ -393,17 +406,31 @@ export function FishingOverlay({
   }, [context, playerKey, recoveredCommit]);
 
   useEffect(() => {
-    const onEdge = ({ inRange: nextInRange }: { inRange: boolean }) => setInRange(nextInRange);
-    const onRequested = () => beginAiming();
-    gameEvents.on("fishingEdgeChanged", onEdge);
-    gameEvents.on("fishingRequested", onRequested);
-    const currentEdge = gameEvents.getFishingEdgeState();
-    if (currentEdge) setInRange(currentEdge.inRange);
-    return () => {
-      gameEvents.off("fishingEdgeChanged", onEdge);
-      gameEvents.off("fishingRequested", onRequested);
+    const onEdge = (edge: FishingEdgeState | null) => setInRange(edge?.dockId === dock.dockId);
+    const onRequested = (requested: Omit<FishingEdgeState, "inRange">) => {
+      if (requested.dockId === dock.dockId) beginAiming();
     };
-  }, [beginAiming]);
+    const onLegacyEdge = ({ inRange: nextInRange }: { inRange: boolean }) => {
+      if (!worldEvents.getFishingEdgeState()) setInRange(nextInRange);
+    };
+    const onLegacyRequested = () => {
+      if (!worldEvents.getFishingEdgeState()) beginAiming();
+    };
+    worldEvents.on("fishingEdgeChanged", onEdge);
+    worldEvents.on("fishingRequested", onRequested);
+    gameEvents.on("fishingEdgeChanged", onLegacyEdge);
+    gameEvents.on("fishingRequested", onLegacyRequested);
+    onEdge(worldEvents.getFishingEdgeState());
+    if (!worldEvents.getFishingEdgeState()) {
+      setInRange(gameEvents.getFishingEdgeState()?.inRange ?? false);
+    }
+    return () => {
+      worldEvents.off("fishingEdgeChanged", onEdge);
+      worldEvents.off("fishingRequested", onRequested);
+      gameEvents.off("fishingEdgeChanged", onLegacyEdge);
+      gameEvents.off("fishingRequested", onLegacyRequested);
+    };
+  }, [beginAiming, dock.dockId]);
 
   useEffect(() => {
     gameEvents.emit("fishingWorldState", {
@@ -486,7 +513,7 @@ export function FishingOverlay({
           playerKey,
           attemptId: state.attemptId,
           day,
-          habitatId: "terrace_pond",
+          habitatId: dock.habitatId,
           invitation: state.invitation,
         }),
       )
@@ -532,7 +559,7 @@ export function FishingOverlay({
       current = false;
       window.clearTimeout(slowTimer);
     };
-  }, [day, gateway, playerKey, presetId, retryNonce, state]);
+  }, [day, dock.habitatId, gateway, playerKey, presetId, retryNonce, state]);
 
   usePausableTimeout(
     () => {
@@ -860,10 +887,13 @@ export function FishingOverlay({
 
   const confirmAim = useCallback(() => {
     if (state.kind !== "AIMING") return;
-    const x = castRange === "near" ? 998 : castRange === "far" ? 1_120 : 1_056;
-    dispatch({ type: "LOCK_CAST", target: { habitatId: "terrace_pond", x, y: 690 } });
+    const rangeOffset = castRange === "near" ? 46 : castRange === "far" ? 170 : 108;
+    dispatch({
+      type: "LOCK_CAST",
+      target: { habitatId: dock.habitatId, x: dock.x + rangeOffset, y: dock.y + 100 },
+    });
     setAnnouncement("Choose how the lure will introduce itself.");
-  }, [castRange, state.kind]);
+  }, [castRange, dock.habitatId, dock.x, dock.y, state.kind]);
 
   const requestEncounter = useCallback(() => {
     if (state.kind !== "INVITATION") return;
@@ -1651,12 +1681,15 @@ export function FishingOverlay({
       className="fishing-overlay"
       aria-label="Rippleweave fishing"
       aria-modal="true"
+      data-fishing-area-id={dock.areaId}
+      data-fishing-dock-id={dock.dockId}
+      data-fishing-habitat-id={dock.habitatId}
       role="dialog"
       ref={overlayRef}
     >
       <div className="fishing-topline">
         <div>
-          <p className="fishing-kicker">Terrace pond · Rippleweave</p>
+          <p className="fishing-kicker">{dock.label} · Rippleweave</p>
           <h2 className="fishing-title">Fishing as conversation</h2>
         </div>
         {(state.kind === "AIMING" || state.kind === "INVITATION") && (

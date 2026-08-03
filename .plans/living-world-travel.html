@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mosslight Living World & Travel — Implementation Plan</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f7edcf;
+        --muted: #b8cec3;
+        --deep: #071a19;
+        --panel: #12352f;
+        --line: #315b50;
+        --water: #75d6cc;
+        --sun: #efc56e;
+        --coral: #ef8970;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at 85% 0, #24594b55, transparent 36rem), var(--deep);
+        color: var(--ink);
+        font:
+          16px/1.65 system-ui,
+          sans-serif;
+      }
+      main,
+      header {
+        width: min(1120px, calc(100% - 32px));
+        margin: auto;
+      }
+      header {
+        min-height: 62vh;
+        display: grid;
+        align-content: center;
+        padding: 64px 0;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      h1 {
+        max-width: 900px;
+        margin: 0.15em 0;
+        font-size: clamp(3rem, 9vw, 7rem);
+      }
+      h2 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+      }
+      h3 {
+        margin-bottom: 0.35rem;
+      }
+      p {
+        color: var(--muted);
+      }
+      .eyebrow {
+        color: var(--water);
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        overflow: auto;
+        border-block: 1px solid var(--line);
+        background: #071a19e8;
+        backdrop-filter: blur(14px);
+      }
+      nav div {
+        width: min(1120px, calc(100% - 32px));
+        margin: auto;
+        display: flex;
+        gap: 22px;
+        padding: 13px 0;
+      }
+      nav a {
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-decoration: none;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      section {
+        padding: 72px 0;
+        border-top: 1px solid #315b5066;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .card,
+      .callout {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: #12352fdd;
+      }
+      .callout {
+        border-left: 4px solid var(--water);
+      }
+      .tag {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 99px;
+        color: var(--deep);
+        background: var(--sun);
+        font-size: 0.7rem;
+        font-weight: 850;
+        text-transform: uppercase;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid var(--line);
+        background: #0d2925;
+      }
+      th,
+      td {
+        padding: 14px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        color: var(--sun);
+      }
+      code {
+        color: var(--water);
+      }
+      li {
+        margin: 0.45rem 0;
+        color: var(--muted);
+      }
+      strong {
+        color: var(--ink);
+      }
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        table {
+          display: block;
+          overflow: auto;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Approved vertical slice · implementation contract</p>
+      <h1>A living terrace, and paths beyond it.</h1>
+      <p>
+        Three dense, original procedural areas prove exploration, travel, persistence, fishing
+        habitats, ambient ecology, and accessibility. The remaining six lore areas stay planned—not
+        falsely presented as built.
+      </p>
+    </header>
+    <nav>
+      <div>
+        <a href="#scope">Scope</a><a href="#areas">Areas</a><a href="#systems">Systems</a
+        ><a href="#travel">Travel</a><a href="#quality">Quality</a>
+      </div>
+    </nav>
+    <main>
+      <section id="scope">
+        <p class="eyebrow">01 · Boundary</p>
+        <h2>One registry, exactly three playable areas</h2>
+        <div class="callout">
+          <strong>Canonical lore IDs remain intact.</strong>
+          <p>
+            <code>PlayableAreaId</code> is the typed subset
+            <code>mosslight_terrace | reedwake_crossing | siltglass_conservatory</code>. Halo Reach
+            and the other planned regions never appear as playable cards, portals, or empty scene
+            variants.
+          </p>
+        </div>
+      </section>
+      <section id="areas">
+        <p class="eyebrow">02 · Geography</p>
+        <h2>Distinct places, shared visual grammar</h2>
+        <div class="grid">
+          <article class="card">
+            <span class="tag">Home wetland</span>
+            <h3>Mosslight Terrace</h3>
+            <p>
+              Cabin, garden beds, moss paths, beacon rill and generous pond. Frogs, lampmoths and
+              finches make the hub feel cared for. Docks serve Terrace Pond and Beacon Rill.
+            </p>
+          </article>
+          <article class="card">
+            <span class="tag">Tidal crossing</span>
+            <h3>Reedwake Crossing</h3>
+            <p>
+              An S-boardwalk crosses reed channels to open water. A heron, dragonflies and
+              mudskippers respond to the player. Olo and the Glassway marker teach travel. Docks
+              serve Reed Channels and Open Crossing.
+            </p>
+          </article>
+          <article class="card">
+            <span class="tag">Glass garden</span>
+            <h3>Siltglass Conservatory</h3>
+            <p>
+              Three joined glasshouse rooms frame a condensation pool. Glassbeetles, dew-geckos and
+              glowmoths occupy leaf and window anchors. One dock serves Siltglass Pools.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="systems">
+        <p class="eyebrow">03 · World core</p>
+        <h2>Data authored; simulation bounded</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Contract</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Registry</td>
+              <td>
+                Bounds, palette, spawns, semantic portals, docks/habitats, collision shapes, props,
+                wildlife recipes, NPC and interaction anchors.
+              </td>
+            </tr>
+            <tr>
+              <td>Rendering</td>
+              <td>
+                Ground, water, low props, actors, canopy and accents use original Phaser geometry
+                with stable depth bands and cleanup on every transition.
+              </td>
+            </tr>
+            <tr>
+              <td>Movement</td>
+              <td>
+                Normalized, frame-rate-independent movement resolves against tested AABBs/circles
+                and slides along blockers.
+              </td>
+            </tr>
+            <tr>
+              <td>Ambient ecology</td>
+              <td>
+                Seeded RNG, fixed 10 Hz decisions, no <code>Math.random</code>, at most eight
+                wildlife actors, off-camera sleep and zero durable writes.
+              </td>
+            </tr>
+            <tr>
+              <td>Accessibility</td>
+              <td>
+                Text/icon prompts, high-contrast outlines, reduced-motion static accents and gentler
+                wildlife, keyboard/gamepad parity, typed mobile movement/action contract.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="travel">
+        <p class="eyebrow">04 · Loop</p>
+        <h2>Signs before menus</h2>
+        <ol>
+          <li>Terrace’s east Reedgate is visible and names Reedwake.</li>
+          <li>
+            Interact to request travel by <strong>portal ID only</strong>; the backend owns
+            destination and spawn.
+          </li>
+          <li>
+            Reedwake’s west post returns home. Olo points toward the dark north Glassway marker.
+          </li>
+          <li>
+            Olo/marker progression unlocks Siltglass; the client exposes hooks but never fabricates
+            the unlock.
+          </li>
+          <li>Each dock emits its exact typed habitat so Rippleweave works in every area.</li>
+        </ol>
+      </section>
+      <section id="quality">
+        <p class="eyebrow">05 · Definition of done</p>
+        <h2>Test the graph, then play the loop</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Pure tests</h3>
+            <p>
+              Unique IDs, reciprocal portals, valid walkable spawns/anchors, dock habitat
+              correctness, collision sliding, interaction priority, deterministic wildlife and
+              reduced-motion caps.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Integration</h3>
+            <p>
+              Semantic travel request/resolution, per-area position payloads, fishing prompts, Olo
+              and Glassway events, camera rebuild and complete scene cleanup.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Browser</h3>
+            <p>
+              Terrace → Reedwake → Terrace, Siltglass unlock, five working docks, collision,
+              keyboard/gamepad/mobile actions, reload persistence, reduced motion and no object
+              growth after repeated travel.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

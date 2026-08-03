@@ -1,6 +1,7 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 import {
+  areaProgressFields,
   fishingAttemptFields,
   fishingCollectionStatsFields,
   fishingDiscoveryFields,
@@ -8,6 +9,8 @@ import {
   gameSaveFields,
   habitatFishingProgressFields,
   inventoryStackFields,
+  playerLocationFields,
+  worldTransitionReceiptFields,
 } from "./model/validators";
 
 export default defineSchema({
@@ -35,4 +38,15 @@ export default defineSchema({
     saveId: v.id("gameSaves"),
     createdAt: v.number(),
   }),
+  playerLocations: defineTable(playerLocationFields).index("by_save_id_and_area_id", [
+    "saveId",
+    "areaId",
+  ]),
+  areaProgress: defineTable(areaProgressFields).index("by_save_id_and_area_id", [
+    "saveId",
+    "areaId",
+  ]),
+  worldTransitionReceipts: defineTable(worldTransitionReceiptFields)
+    .index("by_save_id_and_transition_id", ["saveId", "transitionId"])
+    .index("by_save_id_and_created_at", ["saveId", "createdAt"]),
 });

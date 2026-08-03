@@ -46,6 +46,10 @@ class TypedGameEvents {
   getFishingEdgeState() {
     return this.fishingEdgeState;
   }
+
+  listenerCount<K extends keyof GameEventMap>(event: K): number {
+    return this.listeners.get(event)?.size ?? 0;
+  }
 }
 
 export const gameEvents = new TypedGameEvents();

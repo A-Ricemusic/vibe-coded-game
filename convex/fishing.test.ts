@@ -717,6 +717,14 @@ describe("fishing Convex functions", () => {
   test("the twelfth eligible server-owned slot forces a Wonder and completion resets pity", async () => {
     const t = convexTest(schema, modules);
     await t.mutation(api.saves.ensure, { playerKey: PLAYER_KEY });
+    const world = await t.mutation(api.world.ensureState, { playerKey: PLAYER_KEY });
+    await t.mutation(api.world.enterPortal, {
+      playerKey: PLAYER_KEY,
+      transitionId: "pity_setup_to_reedwake",
+      fromAreaId: "mosslight_terrace",
+      portalId: "terrace_to_reedwake",
+      worldRevision: world.worldRevision,
+    });
     const first = await t.mutation(api.fishing.startFishing, {
       playerKey: PLAYER_KEY,
       attemptId: "attempt_pity_setup",

@@ -12,6 +12,7 @@ import type * as crons from "../crons.js";
 import type * as fishing from "../fishing.js";
 import type * as model_validators from "../model/validators.js";
 import type * as saves from "../saves.js";
+import type * as world from "../world.js";
 
 import type {
   ApiFromModules,
@@ -24,6 +25,7 @@ declare const fullApi: ApiFromModules<{
   fishing: typeof fishing;
   "model/validators": typeof model_validators;
   saves: typeof saves;
+  world: typeof world;
 }>;
 
 /**
