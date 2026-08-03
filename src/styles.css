@@ -1,0 +1,200 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+
+:root {
+  color: #f2e7ca;
+  background: #091b1a;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+button,
+input {
+  font: inherit;
+}
+
+.game-shell {
+  min-height: 100vh;
+  padding: clamp(18px, 3vw, 42px);
+  background:
+    radial-gradient(circle at 75% 5%, rgba(232, 180, 95, 0.16), transparent 30%),
+    linear-gradient(145deg, #0d2826 0%, #071817 70%);
+}
+
+.game-header {
+  width: min(1_280px, 100%);
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+h1 {
+  margin: 0;
+  font:
+    700 clamp(2rem, 5vw, 4rem)/0.95 "Fraunces",
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.eyebrow {
+  margin: 0 0 9px;
+  color: #e5ad65;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.save-state {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #b8cfc2;
+  font-size: 0.78rem;
+}
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #df9b58;
+  box-shadow: 0 0 0 4px rgba(223, 155, 88, 0.12);
+}
+.status-dot.ready {
+  background: #80ca93;
+  box-shadow: 0 0 0 4px rgba(128, 202, 147, 0.12);
+}
+
+.play-area {
+  width: min(1_280px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  overflow: hidden;
+  border: 1px solid rgba(229, 173, 101, 0.28);
+  border-radius: 22px;
+  background: #102925;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+}
+
+.game-canvas {
+  min-width: 0;
+  aspect-ratio: 3 / 2;
+  background: #102925;
+}
+.game-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hud {
+  padding: 22px;
+  background: linear-gradient(180deg, #183a35, #102b29);
+  border-left: 1px solid rgba(229, 173, 101, 0.18);
+}
+.day-card {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(242, 231, 202, 0.13);
+  color: #e5ad65;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.day-card strong {
+  color: #f2e7ca;
+  font:
+    700 2.7rem/1 "Fraunces",
+    Georgia,
+    serif;
+}
+.hud dl {
+  margin: 18px 0;
+  display: grid;
+  gap: 12px;
+}
+.hud dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hud dt {
+  color: #91afa1;
+}
+.hud dd {
+  margin: 0;
+  color: #fff4d9;
+}
+.quest-card {
+  margin-top: 24px;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(229, 173, 101, 0.09);
+  border: 1px solid rgba(229, 173, 101, 0.2);
+}
+.quest-card span {
+  color: #e5ad65;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.quest-card p,
+.controls {
+  color: #b8cfc2;
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+.controls {
+  margin-top: 24px;
+}
+.setup-screen {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+  text-align: center;
+  background: #0d2826;
+}
+.setup-screen p {
+  max-width: 520px;
+  color: #b8cfc2;
+  line-height: 1.7;
+}
+code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4c376;
+}
+
+@media (max-width: 860px) {
+  .game-header {
+    align-items: start;
+    flex-direction: column;
+  }
+  .play-area {
+    grid-template-columns: 1fr;
+  }
+  .hud {
+    border-top: 1px solid rgba(229, 173, 101, 0.18);
+    border-left: 0;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+  }
+  .quest-card,
+  .controls {
+    display: none;
+  }
+}
