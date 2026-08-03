@@ -6,14 +6,25 @@ export type PlayerPosition = {
   facing: Facing;
 };
 
+export type FishingWorldState = {
+  active: boolean;
+  castRange: "near" | "mid" | "far" | null;
+  harmony: number;
+  fray: number;
+};
+
 type GameEventMap = {
   playerPosition: PlayerPosition;
+  fishingEdgeChanged: { inRange: boolean };
+  fishingRequested: undefined;
+  fishingWorldState: FishingWorldState;
 };
 
 type Listener<T> = (payload: T) => void;
 
 class TypedGameEvents {
   private listeners = new Map<keyof GameEventMap, Set<Listener<never>>>();
+  private fishingEdgeState: GameEventMap["fishingEdgeChanged"] | null = null;
 
   on<K extends keyof GameEventMap>(event: K, listener: Listener<GameEventMap[K]>) {
     const listeners = this.listeners.get(event) ?? new Set();
@@ -26,7 +37,14 @@ class TypedGameEvents {
   }
 
   emit<K extends keyof GameEventMap>(event: K, payload: GameEventMap[K]) {
+    if (event === "fishingEdgeChanged") {
+      this.fishingEdgeState = payload as GameEventMap["fishingEdgeChanged"];
+    }
     this.listeners.get(event)?.forEach((listener) => listener(payload as never));
+  }
+
+  getFishingEdgeState() {
+    return this.fishingEdgeState;
   }
 }
 
