@@ -6,7 +6,7 @@ import { facingValidator, gameSaveValidator } from "./model/validators";
 const MAX_PLAYER_KEY_LENGTH = 128;
 
 function validatePlayerKey(playerKey: string) {
-  if (playerKey.length === 0 || playerKey.length > MAX_PLAYER_KEY_LENGTH) {
+  if (playerKey.trim().length === 0 || playerKey.length > MAX_PLAYER_KEY_LENGTH) {
     throw new ConvexError({ code: "INVALID_PLAYER_KEY", message: "Invalid player key" });
   }
 }

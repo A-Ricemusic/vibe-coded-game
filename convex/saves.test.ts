@@ -52,6 +52,16 @@ describe("save functions", () => {
     const save = await t.query(api.saves.load, { playerKey: "moving-player" });
     expect(save?.player).toEqual({ x: 48, y: 848, facing: "left" });
     expect(save?.revision).toBe(1);
+
+    await t.mutation(api.saves.updatePosition, {
+      playerKey: "moving-player",
+      x: 100.4,
+      y: 200.6,
+      facing: "down",
+    });
+    const roundedSave = await t.query(api.saves.load, { playerKey: "moving-player" });
+    expect(roundedSave?.player).toEqual({ x: 100, y: 201, facing: "down" });
+    expect(roundedSave?.revision).toBe(2);
   });
 
   test("updatePosition rejects missing saves and non-finite coordinates", async () => {
@@ -77,7 +87,7 @@ describe("save functions", () => {
     ).rejects.toThrow(/Position must be finite/);
   });
 
-  test.each(["", "x".repeat(129)])(
+  test.each(["", "   ", "x".repeat(129)])(
     "all functions reject an invalid player key",
     async (playerKey) => {
       const t = convexTest(schema, modules);
