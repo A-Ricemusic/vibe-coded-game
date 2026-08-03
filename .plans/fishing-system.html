@@ -1,0 +1,2226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rippleweave Fishing — Mosslight Terrace System Plan</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f6edcf;
+        --muted: #b8c8b8;
+        --deep: #081b1a;
+        --panel: rgba(17, 47, 42, 0.88);
+        --panel-strong: #153e37;
+        --line: rgba(190, 222, 173, 0.19);
+        --moss: #9fcb80;
+        --water: #6fd4cc;
+        --sun: #efc96f;
+        --coral: #ef8b72;
+        --violet: #b9a1ef;
+        --radius: 22px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 80% 4%, rgba(74, 158, 141, 0.2), transparent 34rem),
+          radial-gradient(circle at 3% 35%, rgba(239, 201, 111, 0.08), transparent 24rem),
+          var(--deep);
+        color: var(--ink);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        min-height: 80vh;
+        display: grid;
+        align-items: center;
+        padding: 72px 0 48px;
+      }
+
+      .eyebrow,
+      .tag,
+      .kicker {
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow,
+      .kicker {
+        color: var(--water);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 860px;
+        margin-bottom: 22px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3.4rem, 9vw, 7.7rem);
+        font-weight: 500;
+        letter-spacing: -0.065em;
+        line-height: 0.88;
+      }
+
+      h1 em {
+        color: var(--water);
+        font-weight: 500;
+      }
+
+      h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.1rem, 5vw, 3.8rem);
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+
+      h3 {
+        margin-bottom: 10px;
+        font-size: 1.05rem;
+      }
+
+      .lede {
+        max-width: 730px;
+        color: #d3dfcd;
+        font-size: clamp(1.05rem, 2vw, 1.35rem);
+      }
+
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: grid;
+        gap: 18px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.4fr 0.6fr;
+        align-items: end;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .hero-note,
+      .card,
+      .panel,
+      .step,
+      .stat {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: var(--radius);
+        box-shadow: 0 20px 70px rgba(0, 0, 0, 0.15);
+      }
+
+      .hero-note,
+      .card,
+      .panel,
+      .step {
+        padding: 22px;
+      }
+
+      .hero-note strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--sun);
+        font-size: 1.4rem;
+      }
+
+      nav {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        overflow-x: auto;
+        border-block: 1px solid var(--line);
+        background: rgba(8, 27, 26, 0.86);
+        backdrop-filter: blur(18px);
+      }
+
+      nav .shell {
+        display: flex;
+        gap: 22px;
+        padding-block: 14px;
+      }
+
+      nav a {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      nav a:hover {
+        color: var(--water);
+      }
+
+      section {
+        padding: 86px 0;
+        scroll-margin-top: 52px;
+      }
+
+      section + section {
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 44px;
+        align-items: start;
+        margin-bottom: 36px;
+      }
+
+      .section-head > p {
+        max-width: 680px;
+        color: var(--muted);
+        font-size: 1.08rem;
+      }
+
+      .tag {
+        display: inline-flex;
+        width: fit-content;
+        padding: 5px 9px;
+        border-radius: 999px;
+        background: rgba(111, 212, 204, 0.12);
+        color: var(--water);
+      }
+
+      .tag.sun {
+        background: rgba(239, 201, 111, 0.13);
+        color: var(--sun);
+      }
+
+      .tag.coral {
+        background: rgba(239, 139, 114, 0.13);
+        color: var(--coral);
+      }
+
+      .card p,
+      .panel p,
+      .step p {
+        color: var(--muted);
+      }
+
+      .card p:last-child,
+      .panel p:last-child,
+      .step p:last-child {
+        margin-bottom: 0;
+      }
+
+      .north-star {
+        padding: 30px;
+        border-left: 4px solid var(--water);
+        background: linear-gradient(120deg, rgba(111, 212, 204, 0.13), rgba(17, 47, 42, 0.5));
+        border-radius: 0 var(--radius) var(--radius) 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.45rem, 3vw, 2.3rem);
+        line-height: 1.25;
+      }
+
+      .loop {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+        margin: 30px 0;
+      }
+
+      .loop .step {
+        position: relative;
+        border-radius: 0;
+      }
+
+      .loop .step:first-child {
+        border-radius: var(--radius) 0 0 var(--radius);
+      }
+
+      .loop .step:last-child {
+        border-radius: 0 var(--radius) var(--radius) 0;
+      }
+
+      .step-number {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--sun);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2rem;
+      }
+
+      .weave-demo {
+        position: relative;
+        min-height: 320px;
+        overflow: hidden;
+        background:
+          repeating-radial-gradient(
+            circle at 62% 52%,
+            transparent 0,
+            transparent 32px,
+            rgba(111, 212, 204, 0.12) 34px,
+            transparent 37px,
+            transparent 66px
+          ),
+          linear-gradient(135deg, #102e2d, #0c2224);
+      }
+
+      .ribbon {
+        position: absolute;
+        inset: 20% 12%;
+        border: 8px solid rgba(239, 201, 111, 0.7);
+        border-right-color: transparent;
+        border-radius: 55% 45% 58% 42%;
+        transform: rotate(-10deg);
+        box-shadow: 0 0 24px rgba(239, 201, 111, 0.15);
+      }
+
+      .gate {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        border: 4px solid var(--water);
+        border-radius: 50%;
+        box-shadow: 0 0 0 8px rgba(111, 212, 204, 0.1);
+      }
+
+      .gate.one {
+        left: 25%;
+        top: 45%;
+      }
+
+      .gate.two {
+        left: 47%;
+        top: 28%;
+      }
+
+      .gate.three {
+        right: 20%;
+        bottom: 20%;
+      }
+
+      .weave-label {
+        position: absolute;
+        right: 22px;
+        bottom: 18px;
+        max-width: 250px;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      ul,
+      ol {
+        padding-left: 1.2rem;
+      }
+
+      li + li {
+        margin-top: 8px;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 14px;
+      }
+
+      .control {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+
+      kbd {
+        display: inline-block;
+        min-width: 29px;
+        margin: 2px;
+        padding: 3px 8px;
+        border: 1px solid rgba(246, 237, 207, 0.25);
+        border-bottom-width: 3px;
+        border-radius: 7px;
+        background: #0b2421;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 750;
+        text-align: center;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--panel);
+      }
+
+      th,
+      td {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--water);
+        font-size: 0.74rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      td {
+        color: var(--muted);
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 30px;
+      }
+
+      .stat {
+        padding: 18px;
+      }
+
+      .stat strong {
+        display: block;
+        color: var(--sun);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2.3rem;
+        font-weight: 500;
+      }
+
+      .habitat {
+        min-height: 190px;
+        background:
+          linear-gradient(180deg, transparent, rgba(8, 27, 26, 0.75)), var(--panel-strong);
+      }
+
+      .habitat:nth-child(2n) {
+        background: linear-gradient(180deg, transparent, rgba(8, 27, 26, 0.75)), #17364b;
+      }
+
+      .habitat:nth-child(3n) {
+        background: linear-gradient(180deg, transparent, rgba(8, 27, 26, 0.75)), #3c3536;
+      }
+
+      .fish-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+
+      .fish-cloud span {
+        padding: 7px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(111, 212, 204, 0.07);
+        color: #d9e7d5;
+        font-size: 0.82rem;
+      }
+
+      .schema {
+        overflow-x: auto;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #061514;
+        color: #c8e2ca;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.82rem;
+        line-height: 1.65;
+        white-space: pre;
+      }
+
+      .phase {
+        border-top: 3px solid var(--water);
+      }
+
+      .phase:nth-child(2) {
+        border-top-color: var(--sun);
+      }
+
+      .phase:nth-child(3) {
+        border-top-color: var(--violet);
+      }
+
+      .phase:nth-child(4) {
+        border-top-color: var(--coral);
+      }
+
+      .checklist {
+        list-style: none;
+        padding: 0;
+      }
+
+      .checklist li {
+        position: relative;
+        padding-left: 28px;
+      }
+
+      .checklist li::before {
+        position: absolute;
+        left: 0;
+        color: var(--moss);
+        content: "✓";
+        font-weight: 900;
+      }
+
+      .decision {
+        border-left: 3px solid var(--sun);
+      }
+
+      footer {
+        padding: 50px 0 80px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .section-head,
+        .grid-3,
+        .grid-4,
+        .stat-row {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .loop {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .loop .step,
+        .loop .step:first-child,
+        .loop .step:last-child {
+          border-radius: var(--radius);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero-grid,
+        .section-head,
+        .grid-2,
+        .grid-3,
+        .grid-4,
+        .stat-row,
+        .controls {
+          grid-template-columns: 1fr;
+        }
+
+        header {
+          min-height: auto;
+        }
+
+        section {
+          padding: 62px 0;
+        }
+
+        th,
+        td {
+          padding: 10px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">Mosslight Terrace · Feature blueprint · v1</p>
+          <h1>Fishing as a gentle <em>conversation</em>.</h1>
+          <p class="lede">
+            <strong>Rippleweave Chorus</strong> turns every catch into a readable call-and-response.
+            Fish speak through 2–5 widening ripple beats; the player answers by steering a ribbon of
+            line through broad gates and echoing the relative rhythm.
+          </p>
+        </div>
+        <aside class="hero-note">
+          <strong>324 authored species</strong>
+          Nine areas, twelve habitat voices, eight behavior recipes, four accessibility presets, and
+          no irreplaceable loss. Easy to enter, expressive to master, built for short cozy sessions.
+        </aside>
+      </div>
+    </header>
+
+    <nav aria-label="Plan sections">
+      <div class="shell">
+        <a href="#vision">Vision</a>
+        <a href="#interaction">Interaction</a>
+        <a href="#accessibility">Accessibility</a>
+        <a href="#progression">Progression</a>
+        <a href="#world">World</a>
+        <a href="#catalog">324 fish</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#backend">Convex</a>
+        <a href="#acceptance">Acceptance</a>
+        <a href="#delivery">Delivery</a>
+      </div>
+    </nav>
+
+    <main>
+      <section id="vision">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="kicker">01 · North star</p>
+              <h2>Notice. Answer. Discover.</h2>
+            </div>
+            <p>
+              Fishing should feel like learning the wetlands’ many voices—not defeating a random
+              meter. Observation is rewarded, reactions are generously telegraphed, and a missed
+              catch always teaches something useful.
+            </p>
+          </div>
+
+          <div class="north-star">
+            “I saw the water change, understood what the fish was asking, and caught it because I
+            found its rhythm—not because I clicked faster.”
+          </div>
+
+          <div class="grid-3" style="margin-top: 24px">
+            <article class="card">
+              <span class="tag">Readable</span>
+              <h3>Telegraph before test</h3>
+              <p>
+                Every dart, dive, and rest has a distinct shape, color-safe icon, sound, and minimum
+                warning window. Rare fish add phrases, not hidden rules.
+              </p>
+            </article>
+            <article class="card">
+              <span class="tag sun">Cozy stakes</span>
+              <h3>Time, never treasure</h3>
+              <p>
+                A miss costs bait only when bait is explicitly consumed, never breaks a rod, and
+                reveals one journal clue. There are no permanently missable species.
+              </p>
+            </article>
+            <article class="card">
+              <span class="tag coral">Expressive</span>
+              <h3>Knowledge beats stats</h3>
+              <p>
+                Gear broadens reach and forgives errors; it does not replace reading the fish.
+                Skilled players gain cleaner catches, larger specimens, and cosmetic mastery marks.
+              </p>
+            </article>
+          </div>
+
+          <div class="panel decision" style="margin-top: 18px">
+            <h3>Key design decision</h3>
+            <p>
+              The launch catalog contains <strong>324 explicit, versioned species records</strong>.
+              Names, lore, silhouettes, habitat rules, and behaviors are authored. Procedural
+              variation is reserved for specimen length, palette accents, and harmless “glimmer”
+              traits so discovery never feels like collecting generated filler.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="interaction">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="kicker">02 · Core interaction</p>
+              <h2>The Rippleweave</h2>
+            </div>
+            <p>
+              The catch view is a wide fan of water, not a vertical chase bar. The fish draws a
+              sequence of ripple gates. Each phrase is a 2–5 beat call. The player steers the
+              rod-tip ribbon toward the gate path, then taps the reel to echo the relative beat
+              intervals. Alignment and timing build <strong>Harmony</strong>; missed beats build
+              recoverable <strong>Fray</strong>.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div
+              class="panel weave-demo"
+              aria-label="Diagram of a line ribbon crossing ripple gates"
+            >
+              <div class="ribbon"></div>
+              <div class="gate one"></div>
+              <div class="gate two"></div>
+              <div class="gate three"></div>
+              <p class="weave-label">
+                Gold = player’s line ribbon · Teal rings = upcoming ripple gates
+              </p>
+            </div>
+            <div class="panel">
+              <h3>Two readable resources</h3>
+              <ul>
+                <li>
+                  <strong>Harmony:</strong> gained by echoing relative beat intervals while the
+                  ribbon is aligned with its gates. Fill it to land the fish.
+                </li>
+                <li>
+                  <strong>Fray:</strong> rises on a missed interval or badly misaligned gate, then
+                  falls after a clean phrase. Full Fray lets the fish slip away gently.
+                </li>
+              </ul>
+              <p>
+                The first answer tap starts the player’s clock and is never graded, so input latency
+                does not punish reaction time. Only intervals between later taps matter. Fish use at
+                most 5–7 phrases per encounter, and targets never shrink below the selected comfort
+                preset.
+              </p>
+            </div>
+          </div>
+
+          <div class="loop" aria-label="Moment-to-moment fishing loop">
+            <article class="step">
+              <span class="step-number">1</span>
+              <h3>Read the water</h3>
+              <p>Shadows, bubbles, plants, and sound hint at fish lineage and bite window.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">2</span>
+              <h3>Place the cast</h3>
+              <p>
+                A forgiving aim arc lands in open water, habitat cover, or a visible ripple patch.
+              </p>
+            </article>
+            <article class="step">
+              <span class="step-number">3</span>
+              <h3>Invite the bite</h3>
+              <p>One contextual nudge—still, twitch, drift, or skim—matches the water clue.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">4</span>
+              <h3>Weave the reply</h3>
+              <p>
+                Listen to 2–5 beats, guide through broad gates, then echo the relative intervals.
+              </p>
+            </article>
+            <article class="step">
+              <span class="step-number">5</span>
+              <h3>Choose the outcome</h3>
+              <p>
+                Keep, release for habitat favor, donate, fulfill a request, or photograph a record
+                fish.
+              </p>
+            </article>
+          </div>
+
+          <h3>Eight behavior voices</h3>
+          <div class="grid-4">
+            <article class="card">
+              <strong>Glider</strong>
+              <p>Long arcs and long rests; tutorial voice.</p>
+            </article>
+            <article class="card">
+              <strong>Pulsar</strong>
+              <p>Repeating sound-led phrases with wide visual beats.</p>
+            </article>
+            <article class="card">
+              <strong>Weaver</strong>
+              <p>Short lateral phrases with bright crossing tells.</p>
+            </article>
+            <article class="card">
+              <strong>Diver</strong>
+              <p>Deep pulls; release, then reel the rebound.</p>
+            </article>
+            <article class="card">
+              <strong>Drifter</strong>
+              <p>Current carries both fish and ribbon.</p>
+            </article>
+            <article class="card">
+              <strong>Hider</strong>
+              <p>Pauses near cover; patience opens the gate.</p>
+            </article>
+            <article class="card">
+              <strong>Echoer</strong>
+              <p>Repeats and gently transforms one learned phrase.</p>
+            </article>
+            <article class="card">
+              <strong>Spiraler</strong>
+              <p>Curved gates that reward smooth, patient steering.</p>
+            </article>
+          </div>
+
+          <div class="controls" style="margin-top: 24px">
+            <div class="control">
+              <span class="tag">Keyboard</span>
+              <p>
+                <kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> steer · tap <kbd>Space</kbd> to
+                echo each beat · <kbd>Esc</kbd> pauses safely.
+              </p>
+            </div>
+            <div class="control">
+              <span class="tag">Pointer / touch</span>
+              <p>
+                Move or drag horizontally to steer · tap anywhere in the water fan to echo. The
+                target area stays large.
+              </p>
+            </div>
+            <div class="control">
+              <span class="tag">Gamepad</span>
+              <p>
+                Left stick steers · south button echoes · shoulder button toggles assist. Remapping
+                is supported.
+              </p>
+            </div>
+          </div>
+
+          <table style="margin-top: 18px">
+            <thead>
+              <tr>
+                <th>State</th>
+                <th>Keyboard</th>
+                <th>Pointer / touch</th>
+                <th>Gamepad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Aim</td>
+                <td>
+                  <kbd>A</kbd><kbd>D</kbd> direction, <kbd>W</kbd><kbd>S</kbd> range,
+                  <kbd>Space</kbd> cast, <kbd>Esc</kbd> cancel.
+                </td>
+                <td>
+                  Move/drag the arc, tap the water to cast, secondary click or Cancel button exits.
+                </td>
+                <td>Left stick aims, south casts, east cancels.</td>
+              </tr>
+              <tr>
+                <td>Invitation</td>
+                <td>
+                  <kbd>A</kbd><kbd>D</kbd> cycles Still/Twitch/Drift/Skim,
+                  <kbd>Space</kbd> confirms, <kbd>Esc</kbd> returns to aim.
+                </td>
+                <td>Tap one of four large motion cards; Back returns to aim.</td>
+                <td>D-pad selects a motion, south confirms, east returns to aim.</td>
+              </tr>
+              <tr>
+                <td>Bite alert</td>
+                <td><kbd>Space</kbd> hooks; <kbd>Esc</kbd> lets it pass.</td>
+                <td>Tap the bite ring to hook; Cancel lets it pass.</td>
+                <td>South hooks; east lets it pass.</td>
+              </tr>
+              <tr>
+                <td>Echo</td>
+                <td>
+                  <kbd>A</kbd><kbd>D</kbd> steer, each <kbd>Space</kbd> is one echo beat,
+                  <kbd>R</kbd> replays the call when enabled, <kbd>Esc</kbd> pauses.
+                </td>
+                <td>
+                  Drag in the water fan to steer; use the separate large Echo button for beats;
+                  Pause freezes the phrase.
+                </td>
+                <td>Left stick steers, south echoes, west replays when enabled, Menu pauses.</td>
+              </tr>
+              <tr>
+                <td>Outcome choice</td>
+                <td>
+                  <kbd>A</kbd><kbd>D</kbd> changes disposition, <kbd>Space</kbd> confirms;
+                  <kbd>Esc</kbd> chooses Release.
+                </td>
+                <td>
+                  Tap Keep/Release/Donate/Request. Wonder catches expose only Photograph &amp;
+                  Release.
+                </td>
+                <td>D-pad changes disposition, south confirms, east chooses Release.</td>
+              </tr>
+              <tr>
+                <td>Committing / Result</td>
+                <td>
+                  Inputs are locked while saving; <kbd>Space</kbd> closes an acknowledged result.
+                </td>
+                <td>
+                  Saving indicator blocks duplicate choices; Continue closes the acknowledged
+                  result.
+                </td>
+                <td>Inputs are locked while saving; south closes an acknowledged result.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="panel" style="margin-top: 24px">
+            <h3>Explicit encounter state machine</h3>
+            <div class="schema">
+              IDLE → AIMING → INVITATION → REQUESTING_ENCOUNTER → WAITING → BITE_ALERT →
+              CHORUS_INTRO → FISH_CALL → PLAYER_ECHO → PHRASE_RESULT → FISH_CALL … (up to the
+              species phrase cap) → LANDING → OUTCOME_CHOICE → COMMITTING → RESULT → IDLE → ESCAPED
+              ─────────────────→ COMMITTING → RESULT → IDLE
+            </div>
+            <table style="margin-top: 18px">
+              <thead>
+                <tr>
+                  <th>From → to</th>
+                  <th>Exact trigger and guard</th>
+                  <th>Timeout / cancel / retry</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>IDLE → AIMING</td>
+                  <td>
+                    Interact at a registered fishing edge while no modal or encounter is active and
+                    the player can act.
+                  </td>
+                  <td>No timeout. Cancel returns to IDLE with no backend call.</td>
+                </tr>
+                <tr>
+                  <td>AIMING → INVITATION</td>
+                  <td>
+                    Confirm while the projected landing point is inside a valid habitat polygon and
+                    within equipped cast range; lock that landing point locally.
+                  </td>
+                  <td>
+                    Invalid casts remain AIMING with a readable nudge. Cancel before confirm is
+                    free.
+                  </td>
+                </tr>
+                <tr>
+                  <td>INVITATION → REQUESTING_ENCOUNTER</td>
+                  <td>
+                    Confirm exactly one motion—<code>still</code>, <code>twitch</code>,
+                    <code>drift</code>, or <code>skim</code>. Generate one client
+                    <code>attemptId</code> and call <code>startFishing</code> with the locked
+                    habitat/landing point and motion.
+                  </td>
+                  <td>
+                    No timeout. Back returns to AIMING. Discovered preferences may glow, but every
+                    choice remains valid.
+                  </td>
+                </tr>
+                <tr>
+                  <td>REQUESTING_ENCOUNTER → WAITING</td>
+                  <td>
+                    <code>startFishing</code> acknowledges the same <code>attemptId</code> and
+                    returns seed, species envelope, bite delay, and pinned content version. The
+                    invitation motion deterministically weights the 6–12-species pool but never
+                    guarantees a fish.
+                  </td>
+                  <td>
+                    After 8 s show “Current is slow” with Retry/Cancel. Retry uses the same ID at
+                    0.5/1.5/3/5 s capped backoff. Cancel queues idempotent
+                    <code>abandonAttempt</code> for the same ID and retries until acknowledged; no
+                    replacement ID is created.
+                  </td>
+                </tr>
+                <tr>
+                  <td>WAITING → BITE_ALERT</td>
+                  <td>
+                    The server-provided deterministic bite delay elapses while the player remains at
+                    the fishing edge.
+                  </td>
+                  <td>
+                    Cancel or leaving the edge calls <code>abandonAttempt</code>. Pause/focus loss
+                    freezes the local delay.
+                  </td>
+                </tr>
+                <tr>
+                  <td>BITE_ALERT → CHORUS_INTRO</td>
+                  <td>Hook input arrives before the envelope’s bite deadline.</td>
+                  <td>
+                    Deadline expiry goes to ESCAPED with reason <code>missed_bite</code>.
+                    Pause/focus loss freezes the deadline.
+                  </td>
+                </tr>
+                <tr>
+                  <td>CHORUS_INTRO → FISH_CALL</td>
+                  <td>
+                    The 900 ms lineage reveal completes, or the player confirms to skip after 300
+                    ms.
+                  </td>
+                  <td>
+                    Pause-safe; no cancel. Let Go is available from the pause menu and routes to
+                    ESCAPED.
+                  </td>
+                </tr>
+                <tr>
+                  <td>FISH_CALL → PLAYER_ECHO</td>
+                  <td>
+                    The complete authored 2–5-beat phrase has played and its final ripple is
+                    visible.
+                  </td>
+                  <td>
+                    The call cannot time out. Replay is available only when the selected assist
+                    enables it.
+                  </td>
+                </tr>
+                <tr>
+                  <td>PLAYER_ECHO → PHRASE_RESULT</td>
+                  <td>
+                    The expected tap count is reached, or the per-beat response window expires. The
+                    first tap starts the clock and is not scored; later relative intervals are
+                    scored.
+                  </td>
+                  <td>
+                    Pause/focus loss freezes response timing. Let Go routes to ESCAPED without
+                    consuming a reusable lure.
+                  </td>
+                </tr>
+                <tr>
+                  <td>PHRASE_RESULT → LANDING</td>
+                  <td>
+                    After applying the score oracle, Harmony is 100. This catch check has precedence
+                    if Harmony and Fray both reach 100 on the same phrase.
+                  </td>
+                  <td>
+                    The landing animation begins immediately; no durable outcome is written and no
+                    disposition is inferred yet.
+                  </td>
+                </tr>
+                <tr>
+                  <td>PHRASE_RESULT → ESCAPED</td>
+                  <td>
+                    Harmony is below 100 and either Fray is 100 or the species phrase cap is
+                    exhausted.
+                  </td>
+                  <td>
+                    Records an ordinary miss; Story Current converts phrase-cap escape to a gentle
+                    landing so assists never block a species.
+                  </td>
+                </tr>
+                <tr>
+                  <td>PHRASE_RESULT → FISH_CALL</td>
+                  <td>Harmony and Fray are both below 100 and phrases remain.</td>
+                  <td>Wait exactly 650 ms between the result cue and the next fish call.</td>
+                </tr>
+                <tr>
+                  <td>LANDING → OUTCOME_CHOICE</td>
+                  <td>
+                    The 700 ms landing reveal completes. Ordinary fish offer eligible
+                    Keep/Release/Donate/Request dispositions. Wonder fish force the sole
+                    <code>photograph_release</code> disposition.
+                  </td>
+                  <td>
+                    No timeout. Pause/focus safe. Cancel chooses the safe ordinary default Release;
+                    Wonder remains Photograph &amp; Release.
+                  </td>
+                </tr>
+                <tr>
+                  <td>OUTCOME_CHOICE → COMMITTING</td>
+                  <td>
+                    Confirm a disposition. Call <code>completeFishing</code> exactly once with
+                    attempt ID, bounded transcript, and requested disposition. Server validates
+                    contextual Donate/Request targets and overrides every Wonder request to
+                    <code>photograph_release</code>.
+                  </td>
+                  <td>
+                    Choices lock immediately to prevent a second disposition. The state cannot be
+                    cancelled.
+                  </td>
+                </tr>
+                <tr>
+                  <td>ESCAPED → COMMITTING</td>
+                  <td>
+                    After the 700 ms departure reveal, call <code>completeFishing</code> with
+                    disposition <code>escaped</code> and the bounded transcript.
+                  </td>
+                  <td>No outcome choice is shown and the state cannot be cancelled.</td>
+                </tr>
+                <tr>
+                  <td>COMMITTING → RESULT</td>
+                  <td>
+                    The idempotent <code>completeFishing</code> response is acknowledged and the
+                    reactive save reflects its canonical disposition and rewards.
+                  </td>
+                  <td>
+                    After 8 s show Saving/Retry while retaining the reveal. Retry uses the same
+                    attempt ID and 0.5/1.5/3/5 s capped backoff. Reload resumes COMMITTING from
+                    <code>getContext</code>; rewards render only from acknowledged Convex state.
+                  </td>
+                </tr>
+                <tr>
+                  <td>RESULT → IDLE</td>
+                  <td>Player confirms the acknowledged canonical result.</td>
+                  <td>
+                    RESULT has no disposition controls. A pending COMMITTING state cannot be
+                    dismissed as saved.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Network work occurs only in REQUESTING_ENCOUNTER and COMMITTING. The active chorus
+              remains transient Phaser state backed by a pure domain reducer. The 650 ms constant is
+              the <strong>between-phrase pause</strong>, not a beat telegraph floor: each typed
+              catalog phrase supplies its own <code>minBeatIntervalMs</code>, validated
+              independently before accessibility speed transforms.
+            </p>
+          </div>
+
+          <div class="panel" style="margin-top: 18px">
+            <h3>Numeric scoring oracle</h3>
+            <div class="schema">
+              difficulty ∈ 0..4 T = 240 - difficulty * 12 // milliseconds intervalError =
+              abs(playerInterval - callInterval) Perfect: intervalError ≤ 0.25T → 10 points Good:
+              intervalError ≤ 0.60T → 8 points Close: intervalError ≤ T → 5 points Miss:
+              intervalError > T → 0 points mean = sum(intervalPoints) / intervalCount Harmony' =
+              clamp(Harmony + round(40 * mean / 10), 0, 100) phrase rank Perfect / Good / Close /
+              Miss Fray delta -8 / -4 / +4 / +16 Fray' = clamp(Fray + delta, 0, 100)
+            </div>
+            <p>
+              The phrase rank is the lowest interval grade in that 2–5-beat phrase. Because the
+              first tap establishes time zero, every authored phrase has one to four scored
+              intervals. Catch precedence is evaluated before escape after both meters update.
+              Species difficulty chooses the phrase cap:
+              <strong>difficulty 0–1 = 5, difficulty 2–3 = 6, difficulty 4 = 7</strong>. No
+              encounter can exceed seven phrases.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="accessibility">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="kicker">03 · Comfort & challenge</p>
+              <h2>Challenge without exclusion</h2>
+            </div>
+            <p>
+              Difficulty settings change timing and assistance—not species availability, rewards,
+              story gates, or achievements. Every assist can be changed mid-encounter, and the game
+              remembers settings locally and durably.
+            </p>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Preset</th>
+                <th>Echo tolerance</th>
+                <th>Fray</th>
+                <th>Steering</th>
+                <th>Intended feel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Story Current</td>
+                <td>+80%, call can replay</td>
+                <td>Fray cannot end catch</td>
+                <td>Strong magnetic guide</td>
+                <td>Observe and enjoy</td>
+              </tr>
+              <tr>
+                <td>Gentle Current</td>
+                <td>+40%</td>
+                <td>Slow Fray, fast recovery</td>
+                <td>Light magnetic guide</td>
+                <td>Cozy default</td>
+              </tr>
+              <tr>
+                <td>Natural Current</td>
+                <td>Authored timing</td>
+                <td>Standard</td>
+                <td>None</td>
+                <td>Readable mastery</td>
+              </tr>
+              <tr>
+                <td>Brisk Current</td>
+                <td>−15%; catalog beat floor unchanged</td>
+                <td>Faster gain</td>
+                <td>None</td>
+                <td>Optional score chase</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-3" style="margin-top: 24px">
+            <article class="card">
+              <h3>Independent assists</h3>
+              <ul>
+                <li>Auto-steer and/or auto-echo</li>
+                <li>Hold, toggle, or one-button controls</li>
+                <li>50–100% encounter speed</li>
+                <li>Infinite invitation window</li>
+                <li>Repeat last telegraph on demand</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Sensory alternatives</h3>
+              <ul>
+                <li>Pattern icons never rely on color alone</li>
+                <li>High-contrast ribbon and gate outlines</li>
+                <li>Visual beat pulse and optional controller rumble</li>
+                <li>Captions identify pull, breath, splash, and bite</li>
+                <li>Reduced flash, shake, particles, and motion</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Fairness rules</h3>
+              <ul>
+                <li>Encounter seed locks once the bite starts</li>
+                <li>Pause freezes all timers without penalty</li>
+                <li>Focus loss auto-pauses</li>
+                <li>No rapid tapping requirement</li>
+                <li>No more than one new behavior per tutorial step</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="progression">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="kicker">04 · Gear & progression</p>
+              <h2>Broader waters, kinder tools</h2>
+            </div>
+            <p>
+              Progression unlocks new fishing contexts and player expression. Upgrades mostly
+              improve information, placement, and recovery; raw capture power is deliberately
+              shallow.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="tag">Rod frames</span>
+              <h3>Reach & handling</h3>
+              <p>
+                Reed Frame → Rainwood Frame → Glassroot Frame → Halo Frame. Each adds a cast range
+                band, one charm socket, and a slightly wider safe ribbon. Old frames remain
+                cosmetically viable.
+              </p>
+            </article>
+            <article class="card">
+              <span class="tag">Line braids</span>
+              <h3>Playstyle choice</h3>
+              <p>
+                Soft braid recovers Fray, bright braid improves visibility, deep braid reaches dive
+                habitats, and wind braid resists gusts. Swap freely outside an encounter.
+              </p>
+            </article>
+            <article class="card">
+              <span class="tag">Lures</span>
+              <h3>Invitation language</h3>
+              <p>
+                Lures select a lineage tendency rather than guarantee a rarity. Reusable carved
+                lures teach still, twitch, drift, and skim invitation styles; scent wraps are
+                optional consumables.
+              </p>
+            </article>
+            <article class="card">
+              <span class="tag sun">Charms</span>
+              <h3>One meaningful modifier</h3>
+              <p>
+                Examples: previews the next gate, turns the first Fray spike into a warning,
+                enlarges record-fish photo timing, or highlights a missing journal clue. No stacked
+                percentage soup.
+              </p>
+            </article>
+            <article class="card">
+              <span class="tag sun">Field journal</span>
+              <h3>Knowledge progression</h3>
+              <p>
+                First sight reveals silhouette; first miss reveals one condition; first catch
+                reveals habitat and behavior; three catches reveal schedule; a gentle release
+                reveals favorite lure.
+              </p>
+            </article>
+            <article class="card">
+              <span class="tag sun">Habitat favor</span>
+              <h3>Restoration link</h3>
+              <p>
+                Releasing healthy catches fills a local, capped favor track. Thresholds add fish
+                shadows, birdsong, photo poses, and convenience—not exclusive species or required
+                power.
+              </p>
+            </article>
+          </div>
+
+          <div class="panel" style="margin-top: 22px">
+            <h3>Progression cadence</h3>
+            <p>
+              The player receives a starter frame and reusable Driftmote lure during a two-fish
+              terrace lesson. Reedwake unlocks drift fishing and basket traps; Siltglass adds
+              clarity lenses; Copperrain adds weather braids; Gloamcap adds sound-led night fishing;
+              Ternwind adds gust reads; Saltmirror adds salinity invitations; Lanternroot adds echo
+              pools; Halo Reach combines voices in optional mastery encounters.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="world">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="kicker">05 · Habitats & conditions</p>
+              <h2>Twelve water voices</h2>
+            </div>
+            <p>
+              Fish availability is predictable and journaled. A species may prefer two or three
+              habitats, but it always has at least one broad, repeatable window. Weather increases
+              chances; it never makes ordinary fish impossible.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card habitat">
+              <span class="tag">Terrace Pond</span>
+              <h3>Still & welcoming</h3>
+              <p>Gliders, hiders, dawn insects. Starter and social fishing.</p>
+            </article>
+            <article class="card habitat">
+              <span class="tag">Beacon Rill</span>
+              <h3>Narrow flow</h3>
+              <p>Tiny darters and current readers beneath lit sluices.</p>
+            </article>
+            <article class="card habitat">
+              <span class="tag">Reed Channels</span>
+              <h3>Tidal cover</h3>
+              <p>Drifters emerge on rising water; hiders favor planted reeds.</p>
+            </article>
+            <article class="card habitat">
+              <span class="tag">Open Crossing</span>
+              <h3>Skiff water</h3>
+              <p>Long-cast skimmers, schools, and basket-trap companions.</p>
+            </article>
+            <article class="card habitat">
+              <span class="tag">Siltglass Pools</span>
+              <h3>Warm clarity</h3>
+              <p>Color-shifting conservatory species respond to light level.</p>
+            </article>
+            <article class="card habitat">
+              <span class="tag">Copperrun</span>
+              <h3>Rain pulse</h3>
+              <p>Storm darters and spillway climbers, forecast one day ahead.</p>
+            </article>
+            <article class="card habitat">
+              <span class="tag">Gloam Pools</span>
+              <h3>Echo & glow</h3>
+              <p>Sound-led pulsefins; high-contrast night interface.</p>
+            </article>
+            <article class="card habitat">
+              <span class="tag">Aerie Cisterns</span>
+              <h3>Wind-touched</h3>
+              <p>Surface skimmers and circlers shaped by visible gust ribbons.</p>
+            </article>
+            <article class="card habitat">
+              <span class="tag">Saltmirror Flats</span>
+              <h3>Brine bands</h3>
+              <p>Salinity specialists; availability follows clear plot bands.</p>
+            </article>
+            <article class="card habitat">
+              <span class="tag">Freshwater Lens</span>
+              <h3>Restored refuge</h3>
+              <p>Restoration adds species gradually without removing originals.</p>
+            </article>
+            <article class="card habitat">
+              <span class="tag">Rootwell</span>
+              <h3>Underground warmth</h3>
+              <p>Slow chorus fish and old lineages in branching root pools.</p>
+            </article>
+            <article class="card habitat">
+              <span class="tag">Halo Basin</span>
+              <h3>Mixed summit</h3>
+              <p>Optional multi-voice mastery and celebration variants.</p>
+            </article>
+          </div>
+
+          <table style="margin-top: 28px">
+            <thead>
+              <tr>
+                <th>Modifier</th>
+                <th>Readable effect</th>
+                <th>Fairness constraint</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dawn / day / dusk / night</td>
+                <td>Changes weighted lineages, ambient palette, and lure clues.</td>
+                <td>Windows span at least one 4-hour block; journal shows discovered schedule.</td>
+              </tr>
+              <tr>
+                <td>Clear / drizzle / rain / storm-afterglow</td>
+                <td>Adjusts invitation delay, cast drift, and species weights.</td>
+                <td>
+                  Forecast is known before sleep; storm-only fish also appear in predictable
+                  afterglow.
+                </td>
+              </tr>
+              <tr>
+                <td>Tide: low / rising / high / falling</td>
+                <td>Moves visible ripple patches and opens reed channels.</td>
+                <td>Tide advances by game day, not wall time; next two states are journaled.</td>
+              </tr>
+              <tr>
+                <td>Restoration stage 0–3</td>
+                <td>Improves water clarity and adds spawn candidates.</td>
+                <td>
+                  No stage removes a species; old conditions remain reachable in nearby habitat.
+                </td>
+              </tr>
+              <tr>
+                <td>Moonless / silver / halo night</td>
+                <td>Changes glimmer chance and night lineage weights.</td>
+                <td>Cosmetic glimmers only; standard form is always catchable.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="catalog">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="kicker">06 · Content architecture</p>
+              <h2>324 fish, not 324 reskins</h2>
+            </div>
+            <p>
+              The catalog is authored as data and validated at build time. Each habitat launches
+              with 20 primary species, while controlled overlap makes the world ecological rather
+              than menu-like. Eight behavior voices, lineage silhouettes, lure responses, schedules,
+              and lore create identity.
+            </p>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat"><strong>324</strong>explicit species IDs</div>
+            <div class="stat"><strong>9</strong>area catalogs</div>
+            <div class="stat"><strong>18</strong>visual lineages</div>
+            <div class="stat"><strong>8</strong>behavior voices</div>
+          </div>
+
+          <table style="margin-bottom: 24px">
+            <thead>
+              <tr>
+                <th>Area allocation</th>
+                <th>Species</th>
+                <th>Content emphasis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mosslight Terrace</td>
+                <td>28</td>
+                <td>Gentle reads, rill/pond contrast, early journal learning.</td>
+              </tr>
+              <tr>
+                <td>Reedwake Crossing</td>
+                <td>56</td>
+                <td>Largest early ecology: channels, open water, tide, skiff, and traps.</td>
+              </tr>
+              <tr>
+                <td>Siltglass Conservatory</td>
+                <td>32</td>
+                <td>Light and temperature invitations with luminous lineage variants.</td>
+              </tr>
+              <tr>
+                <td>Copperrain Steps</td>
+                <td>34</td>
+                <td>Rain, afterglow, spillways, and forecast-led opportunities.</td>
+              </tr>
+              <tr>
+                <td>Gloamcap Hollows</td>
+                <td>38</td>
+                <td>Night, echo, and sound-first Pulsar/Echoer encounters.</td>
+              </tr>
+              <tr>
+                <td>Ternwind Aerie</td>
+                <td>30</td>
+                <td>Readable gusts and surface movement in cistern habitats.</td>
+              </tr>
+              <tr>
+                <td>Saltmirror Expanse</td>
+                <td>48</td>
+                <td>Fresh/brackish/brine bands plus restoration coexistence.</td>
+              </tr>
+              <tr>
+                <td>Lanternroot Deep</td>
+                <td>34</td>
+                <td>Slow strong fish, root pools, and ancient visual lineages.</td>
+              </tr>
+              <tr>
+                <td>Halo Reach</td>
+                <td>24</td>
+                <td>Optional cross-voice mastery and postgame celebration.</td>
+              </tr>
+              <tr>
+                <td><strong>Total</strong></td>
+                <td><strong>324</strong></td>
+                <td>Validated exactly at build time.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-2">
+            <article class="panel">
+              <h3>Species record</h3>
+              <ul>
+                <li>
+                  <strong>Identity:</strong> stable ID, display name, lineage, silhouette, lore,
+                  size band.
+                </li>
+                <li>
+                  <strong>Ecology:</strong> primary/secondary habitats, restoration stage, day
+                  window, weather, tide, season-like beacon phase.
+                </li>
+                <li>
+                  <strong>Encounter:</strong> behavior voice, 2–5-beat phrase deck, gate path, base
+                  tempo, interval tolerance, Fray profile.
+                </li>
+                <li><strong>Invitation:</strong> supported lure motions and weighted bait tags.</li>
+                <li>
+                  <strong>Rewards:</strong> release favor, sell value band, request tags,
+                  museum/photo category.
+                </li>
+                <li>
+                  <strong>Presentation:</strong> palette, particles, four sound tokens, journal
+                  pose, accessibility icon sequence.
+                </li>
+              </ul>
+            </article>
+            <article class="panel">
+              <h3>Typed recipe compiler</h3>
+              <p>
+                Each of 18 lineages shares one recognizable body grammar and ecological theme.
+                Code-owned, typed species recipes compile deterministically into complete registry
+                records; there is no runtime procedural species creation. Recipes select only
+                compatible behavior phrases, habitat tags, palettes, invitations, and reward bands.
+              </p>
+              <p>
+                Build validation rejects duplicate IDs/names, impossible schedules, missing
+                icons/audio, inaccessible gate timing, absent habitat windows, invalid rarity
+                totals, and untranslated journal fields. Every encounter context compiles to a
+                bounded candidate pool of 6–12 fish, preventing both repetitive one-fish spots and
+                unhelpfully diluted catalogs.
+              </p>
+            </article>
+          </div>
+
+          <h3 style="margin-top: 30px">Eighteen visual lineages · 18 species each</h3>
+          <div class="fish-cloud" aria-label="Fish lineage names">
+            <span>Lantern Minnows</span><span>Velvet Loaches</span><span>Button Perch</span
+            ><span>Ribbon Dace</span> <span>Reed Sailers</span><span>Mudwhistle Gobies</span
+            ><span>Tideglass Rays</span><span>Thimble Eels</span> <span>Prism Tetras</span
+            ><span>Rainstep Trout</span><span>Spillway Sculpins</span><span>Gloam Anglers</span>
+            <span>Echo Catfish</span><span>Chime Char</span><span>Kitefins</span
+            ><span>Cloud Skates</span> <span>Brine Bells</span><span>Rootcoil Sturgeon</span>
+          </div>
+
+          <h3 style="margin-top: 30px">Example species slice</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Species</th>
+                <th>Home & window</th>
+                <th>Voice</th>
+                <th>Discovery hook</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tea-Lantern Minnow</td>
+                <td>Terrace Pond · dawn/day</td>
+                <td>Glider</td>
+                <td>Its warm belly brightens beside watered herbs.</td>
+              </tr>
+              <tr>
+                <td>Peatbutton Perch</td>
+                <td>Terrace Pond · any drizzle</td>
+                <td>Hider</td>
+                <td>Surfaces beneath the cabin downspout.</td>
+              </tr>
+              <tr>
+                <td>Silverstitch Dace</td>
+                <td>Beacon Rill · dusk</td>
+                <td>Weaver</td>
+                <td>Three fish make one broken line of light.</td>
+              </tr>
+              <tr>
+                <td>Parchment Sailer</td>
+                <td>Reed Channels · rising tide</td>
+                <td>Drifter</td>
+                <td>Its fin resembles a curled reed page.</td>
+              </tr>
+              <tr>
+                <td>Bellmud Goby</td>
+                <td>Reed Channels · low tide</td>
+                <td>Pulsar</td>
+                <td>A tiny “bonk” caption gives away its burrow.</td>
+              </tr>
+              <tr>
+                <td>Rosepane Tetra</td>
+                <td>Siltglass Pools · bright room</td>
+                <td>Spiraler</td>
+                <td>Changes accent color under tuned glass.</td>
+              </tr>
+              <tr>
+                <td>Runnelstep Trout</td>
+                <td>Copperrun · after rain</td>
+                <td>Diver</td>
+                <td>Climbs one restored spillway per season-like cycle.</td>
+              </tr>
+              <tr>
+                <td>Softgong Catfish</td>
+                <td>Gloam Pools · night</td>
+                <td>Pulsar</td>
+                <td>Its ripple phrase can be played entirely by sound.</td>
+              </tr>
+              <tr>
+                <td>Saffron Kitefin</td>
+                <td>Aerie Cisterns · west wind</td>
+                <td>Weaver</td>
+                <td>Leaps only after a three-streamer gust tell.</td>
+              </tr>
+              <tr>
+                <td>Mirrorbell Brine</td>
+                <td>Saltmirror Flats · high salinity</td>
+                <td>Echoer</td>
+                <td>The returning gate reflects a star-shaped icon.</td>
+              </tr>
+              <tr>
+                <td>Ambercoil Sturgeon</td>
+                <td>Rootwell · halo night</td>
+                <td>Diver</td>
+                <td>Alternates a deep pull with a long golden rest.</td>
+              </tr>
+              <tr>
+                <td>Fiveband Tideglass Ray</td>
+                <td>Halo Basin · postgame</td>
+                <td>Spiraler</td>
+                <td>Optional mastery meeting; photographed and automatically released.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-3" style="margin-top: 24px">
+            <article class="card">
+              <span class="tag">Common · 162</span>
+              <p>
+                Broad windows, 3–4 gates, one voice. Teaches habitat reading and supplies requests.
+              </p>
+            </article>
+            <article class="card">
+              <span class="tag sun">Unusual · 98</span>
+              <p>One preference, 4–5 gates, expressive phrase. Discoverable without a wiki.</p>
+            </article>
+            <article class="card">
+              <span class="tag coral">Rare · 48</span>
+              <p>
+                Two clear conditions, 5–6 gates, stronger identity. Pity weighting begins after
+                misses.
+              </p>
+            </article>
+            <article class="card">
+              <span class="tag">Wonder · 16</span>
+              <p>
+                Journal-led clue chain, 6–7 gates. Photographed, recorded, and always automatically
+                released.
+              </p>
+            </article>
+            <article class="card">
+              <span class="tag sun">Glimmer trait</span>
+              <p>
+                Independent cosmetic roll on eligible ordinary species; never a separate collection
+                requirement.
+              </p>
+            </article>
+            <article class="card">
+              <span class="tag coral">Challenge bands</span>
+              <p>
+                Stillwater 114 · Rippling 113 · Quickwater 65 · Deepwater 26 · Confluence 6. Assists
+                keep all reachable.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="feedback">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="kicker">07 · UI, audio & recovery</p>
+              <h2>The water always answers</h2>
+            </div>
+            <p>
+              Every state has paired visual, audio, and text feedback. The player can understand the
+              system without sound, without color, or without reading fast-moving text.
+            </p>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>UI state</th>
+                <th>What the player sees</th>
+                <th>Audio / haptics</th>
+                <th>Exit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Explore</td>
+                <td>Subtle shadows and water clue icons; no constant HUD.</td>
+                <td>Habitat bed, lineage-sized splashes.</td>
+                <td>Walk away freely.</td>
+              </tr>
+              <tr>
+                <td>Cast aim</td>
+                <td>Wide landing arc, valid-water tint, cover/ripple preview.</td>
+                <td>Rising wood note; soft tick at useful range.</td>
+                <td>Cancel with no cost.</td>
+              </tr>
+              <tr>
+                <td>Invitation</td>
+                <td>Still/Twitch/Drift/Skim cards; discovered preferences glow softly.</td>
+                <td>Each motion has a distinct lure sound and captioned preview.</td>
+                <td>Back to aim or confirm a motion; no timeout.</td>
+              </tr>
+              <tr>
+                <td>Bite tell</td>
+                <td>Large expanding bite ring and lineage silhouette.</td>
+                <td>Distinct three-part cue and rumble.</td>
+                <td>Miss reveals timing clue.</td>
+              </tr>
+              <tr>
+                <td>Rippleweave</td>
+                <td>Line ribbon, upcoming gates, Harmony, Fray, beat and phrase icons.</td>
+                <td>Fish call, player echo, line texture, consonant gate chimes.</td>
+                <td>Pause or choose “let go.”</td>
+              </tr>
+              <tr>
+                <td>Outcome choice</td>
+                <td>After landing: name, size, record, and eligible dispositions.</td>
+                <td>Lineage motif resolves; each choice has a spoken/captioned label.</td>
+                <td>
+                  Ordinary: keep/release/donate/request. Wonder: Photograph &amp; Release only.
+                </td>
+              </tr>
+              <tr>
+                <td>Committing</td>
+                <td>
+                  Chosen disposition locks with a quiet Saving indicator; no reward count appears
+                  early.
+                </td>
+                <td>Soft looping water tick, never an alarm.</td>
+                <td>Automatic retry; no duplicate input.</td>
+              </tr>
+              <tr>
+                <td>Result / miss</td>
+                <td>
+                  Canonical Convex outcome, rewards, and journal clue; escaped fish departs visibly.
+                </td>
+                <td>Descending then warm resolving chord.</td>
+                <td>Immediate recast after acknowledgement; no shame language.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-2" style="margin-top: 24px">
+            <article class="panel">
+              <h3>Failure & recovery</h3>
+              <ul>
+                <li>At full Fray, the fish slips free; rods and reusable lures never break.</li>
+                <li>The journal reveals one still-hidden clue tied to that exact miss.</li>
+                <li>
+                  Three eligible misses add a visible “familiar ripples” bonus: earlier tells and
+                  +20% gate size.
+                </li>
+                <li>
+                  Wonder fish use a server-owned pity counter with a documented maximum of 12
+                  eligible bites and are always auto-released after their journal photo.
+                </li>
+                <li>
+                  A manual release during the encounter preserves consumable bait and gives no
+                  penalty.
+                </li>
+                <li>
+                  Cancel before COMMITTING idempotently restores reserved bait; disconnect during
+                  COMMITTING resumes the same completion instead of clearing or duplicating it.
+                </li>
+              </ul>
+            </article>
+            <article class="panel">
+              <h3>Audio identity</h3>
+              <p>
+                Each lineage owns a four-token motif: approach, pull, breath, landing. Species shift
+                pitch, texture, and rhythm, so a practiced player can recognize a lineage before
+                seeing it. Sounds stay tonal and organic—water percussion, wood, glass, reed, soft
+                voice—not alarm-like.
+              </p>
+              <p>
+                Music ducks at most 3 dB. Encounter tempo follows the accessibility speed setting
+                without pitch-shifting. All semantic cues have captions and icons.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="backend">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="kicker">08 · Convex authority</p>
+              <h2>Durable outcomes, local feel</h2>
+            </div>
+            <p>
+              Rendering, input, animation, and the 30–90 Hz encounter simulation stay local. Convex
+              owns eligible spawn selection, encounter seed, consumable reservation, final result
+              validation, inventory, records, discovery, favor, and pity. The server never receives
+              per-frame writes.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <h3>Data boundaries</h3>
+              <div class="schema">
+                fishCatalog (optional deployed metadata; definitions remain code-owned) speciesId ·
+                contentVersion · enabled fishingProfiles (one per save) saveId · rodFrameId · lineId
+                · lureId · assistPreset totalCaught · totalReleased · catalogVersion fishDiscoveries
+                (one per save + species) saveId · speciesId · clueMask · caughtCount · releasedCount
+                largestLength · firstCaughtDay · glimmerSeen fishSpecimens (bounded inventory rows,
+                stack or trophy) saveId · speciesId · qualityBand · quantity · bestLength
+                fishingAttempts (short-lived/idempotent encounter record) saveId · attemptId ·
+                speciesId · seed · contentVersion startedDay · habitatId · reservation · status ·
+                expiresAt habitatFishingProgress (one per save + habitat) saveId · habitatId · favor
+                · missStreakByRarityBand recentSpeciesWindow · restorationStage
+              </div>
+            </article>
+            <article class="panel">
+              <h3>Indexes & scale rules</h3>
+              <ul>
+                <li><code>fishDiscoveries.by_save_id_and_species_id</code> for one bounded row.</li>
+                <li><code>fishDiscoveries.by_save_id</code> with pagination for the journal.</li>
+                <li>
+                  <code>fishSpecimens.by_save_id_and_species_id_and_quality_band</code> for stacks.
+                </li>
+                <li><code>fishingAttempts.by_save_id_and_attempt_id</code> for idempotency.</li>
+                <li>
+                  <code>fishingAttempts.by_status_and_expires_at</code> only if cleanup is
+                  scheduled.
+                </li>
+                <li>
+                  <code>habitatFishingProgress.by_save_id_and_habitat_id</code> for favor and pity.
+                </li>
+              </ul>
+              <p>
+                Never embed 324 discoveries or an unbounded catch history in <code>gameSaves</code>.
+                Avoid table filters and unbounded collects. Use explicit validators and return
+                validators for every public/internal function.
+              </p>
+            </article>
+          </div>
+
+          <h3 style="margin-top: 28px">Semantic API contract</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Function</th>
+                <th>Kind</th>
+                <th>Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>fishing.getContext</code></td>
+                <td>Reactive query</td>
+                <td>Profile, equipped gear, discovered habitat hints, compact journal summary.</td>
+              </tr>
+              <tr>
+                <td><code>fishing.listJournal</code></td>
+                <td>Paginated query</td>
+                <td>Discovery rows joined to versioned client catalog by stable species ID.</td>
+              </tr>
+              <tr>
+                <td><code>fishing.startFishing</code></td>
+                <td>Mutation</td>
+                <td>
+                  Validate save/day/habitat/gear plus invitation motion (<code
+                    >still | twitch | drift | skim</code
+                  >), select from the deterministically weighted 6–12-species pool, reserve bait,
+                  create an idempotent attempt, return the encounter envelope.
+                </td>
+              </tr>
+              <tr>
+                <td><code>fishing.completeFishing</code></td>
+                <td>Mutation</td>
+                <td>
+                  Called only from COMMITTING. Validate attempt, bounded transcript, and disposition
+                  (<code>keep | release | donate | request | photograph_release | escaped</code>);
+                  force Wonder auto-release; atomically update inventory, journal, favor, records,
+                  pity, and close the attempt.
+                </td>
+              </tr>
+              <tr>
+                <td><code>fishing.abandonAttempt</code></td>
+                <td>Mutation</td>
+                <td>
+                  Safely release reservation and close a pending attempt; repeat calls return same
+                  result.
+                </td>
+              </tr>
+              <tr>
+                <td><code>fishing.equip</code></td>
+                <td>Mutation</td>
+                <td>Equip only owned, compatible gear IDs.</td>
+              </tr>
+              <tr>
+                <td><code>fishing.setComfort</code></td>
+                <td>Mutation</td>
+                <td>Persist assist choices without affecting rewards or availability.</td>
+              </tr>
+              <tr>
+                <td><code>fishing.expireAttempts</code></td>
+                <td>Internal mutation</td>
+                <td>Bounded idempotent cleanup if reservations survive session exit.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-3" style="margin-top: 24px">
+            <article class="card">
+              <h3>Trust boundary</h3>
+              <p>
+                The client may report a compact result transcript, but cannot name the caught
+                species, value, size, reward, or rarity. The server derives these from the attempt
+                seed and content version and applies hard duration/error bounds.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Idempotency</h3>
+              <p>
+                A client-generated attempt ID is unique per save. <code>startFishing</code> and
+                <code>completeFishing</code> are retry-safe; repeated completion calls return the
+                already committed outcome without duplicating fish, favor, clues, or consumed bait.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Versioning</h3>
+              <p>
+                Attempts pin <code>contentVersion</code>. Balance updates never mutate an active
+                catch. Stable IDs outlive display-name/lore changes; migrations handle retired
+                species with a visible archive state.
+              </p>
+            </article>
+          </div>
+
+          <div class="panel" style="margin-top: 18px">
+            <h3>Browser-observable DOM contract</h3>
+            <p>
+              The game container mirrors transient state through
+              <code>data-fishing-state</code>, <code>data-fishing-species-id</code>,
+              <code>data-fishing-invitation</code>, <code>data-fishing-harmony</code>,
+              <code>data-fishing-fray</code>, <code>data-fishing-requested-disposition</code>,
+              <code>data-fishing-commit-status</code>, and
+              <code>data-fishing-canonical-outcome</code>. These hooks are observability only;
+              Convex remains the source of durable truth and gameplay never reads decisions back
+              from DOM data.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="acceptance">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="kicker">09 · Testable acceptance</p>
+              <h2>Definition of fun—and done</h2>
+            </div>
+            <p>
+              The vertical slice is not complete when a fish icon enters inventory. It is complete
+              when the encounter is understandable, retry-safe, accessible, durable, and pleasant in
+              a real browser at multiple input and frame-rate conditions.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>Pure-rule Vitest</h3>
+              <ul class="checklist">
+                <li>Eligibility is deterministic for seed + day + habitat + gear.</li>
+                <li>All 324 IDs/names are unique and every species has a reachable window.</li>
+                <li>
+                  Exact rarity totals are 162 / 98 / 48 / 16 and challenge totals are 114 / 113 / 65
+                  / 26 / 6.
+                </li>
+                <li>
+                  Every compiled context pool contains 6–12 eligible fish with normalized weights.
+                </li>
+                <li>
+                  Still/twitch/drift/skim are exhaustive typed invitation motions and
+                  deterministically alter weights without guaranteeing a species.
+                </li>
+                <li>
+                  Between-phrase pause is exactly 650 ms; catalog beat-interval floors validate
+                  independently.
+                </li>
+                <li>Difficulty never changes rewards or availability.</li>
+                <li>Harmony/Fray math is frame-rate independent at 30/60/120 Hz.</li>
+                <li>
+                  Relative-interval scoring ignores first-tap latency and grades the same phrase
+                  consistently.
+                </li>
+                <li>Every behavior phrase has icon, caption, and audio token.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Convex tests</h3>
+              <ul class="checklist">
+                <li><code>startFishing</code> validates habitat, equipment, and inventory.</li>
+                <li>Duplicate <code>startFishing</code> returns the same attempt.</li>
+                <li>Duplicate <code>completeFishing</code> grants exactly one result.</li>
+                <li>Forged species, size, outcome, and expired attempts are rejected.</li>
+                <li>Miss reveals one clue and advances pity exactly once.</li>
+                <li>
+                  Each ordinary disposition updates the correct owning rows atomically; invalid
+                  Donate/Request targets are rejected.
+                </li>
+                <li>
+                  Every Wonder disposition is canonically forced to Photograph &amp; Release and
+                  never enters specimen inventory.
+                </li>
+                <li>Abandon/disconnect restores reservations safely.</li>
+                <li>Journal pagination never scans the full table.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Browser checks</h3>
+              <ul class="checklist">
+                <li>
+                  Cast → select each invitation motion → bite → weave → outcome choice → commit →
+                  result works.
+                </li>
+                <li>
+                  Landing does not call <code>completeFishing</code> before a disposition is
+                  confirmed; escape skips outcome choice.
+                </li>
+                <li>
+                  Keep/release/donate/request appear only in OUTCOME_CHOICE; Wonder exposes only
+                  Photograph &amp; Release.
+                </li>
+                <li>Keyboard, pointer, and one-button assist each complete a catch.</li>
+                <li>Pause, focus loss, reload, and network retry cannot duplicate rewards.</li>
+                <li>Story Current can land every vertical-slice fish.</li>
+                <li>Reduced motion and high contrast remain legible at 200% zoom.</li>
+                <li>HUD never blocks the player, journal, or mobile controls.</li>
+                <li>
+                  Game container datasets expose encounter state, species ID, invitation motion,
+                  Harmony, Fray, requested disposition, commit status, and canonical outcome for
+                  deterministic browser inspection.
+                </li>
+                <li>A caught fish persists after a fresh browser session.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="panel" style="margin-top: 24px">
+            <h3>Playtest thresholds</h3>
+            <ul>
+              <li>
+                At least 8 of 10 first-time players can explain “listen, then echo the spaces
+                between beats” after the tutorial without prompting.
+              </li>
+              <li>Gentle Current tutorial catch rate is 85–95%; Natural Current is 70–85%.</li>
+              <li>
+                Median common encounter lasts 18–28 seconds; Wonder encounters remain under 60
+                seconds.
+              </li>
+              <li>
+                No participant reports that a miss erased more than one minute of intentional setup.
+              </li>
+              <li>
+                At least 4 of 5 accessibility testers can complete a catch using their chosen
+                independent assists.
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel decision" style="margin-top: 18px">
+            <h3>Mandatory engineering gates after every implementation phase</h3>
+            <p>
+              Use Bun exclusively. Run <code>bun run test</code>, <code>bun run lint</code>,
+              <code>bun run typecheck</code>, and <code>bun fmt</code>; if formatting changes files,
+              rerun tests, lint, and typecheck. No explicit <code>any</code>. Use Vitest, Oxlint,
+              and Oxfmt.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="delivery">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="kicker">10 · Phased implementation</p>
+              <h2>One convincing pond first</h2>
+            </div>
+            <p>
+              Build the full architectural seam with a small content slice, prove the feel
+              in-browser, then scale the catalog through validated authored data. Do not create 324
+              encounters before the first three are fun.
+            </p>
+          </div>
+
+          <div class="grid-4">
+            <article class="card phase">
+              <span class="tag">Phase 1</span>
+              <h3>Rules & encounter sandbox</h3>
+              <p>
+                Pure typed registry; frame-rate-independent Harmony/Fray reducer; cast and
+                invitation rules; three voices; accessibility transforms; Vitest coverage. No
+                backend writes yet.
+              </p>
+            </article>
+            <article class="card phase">
+              <span class="tag sun">Phase 2</span>
+              <h3>Terrace vertical slice</h3>
+              <p>
+                Phaser water interaction, responsive Rippleweave HUD, keyboard/pointer/gamepad
+                controls, 12 Terrace species, audio tokens, keep/release journal UX, tutorial and
+                browser QA.
+              </p>
+            </article>
+            <article class="card phase">
+              <span class="tag">Phase 3</span>
+              <h3>Convex durability</h3>
+              <p>
+                Normalized schema, startFishing/completeFishing/abandon/equip/context functions,
+                reservations, idempotency, pity, journal pagination, specimen inventory, convex-test
+                verification.
+              </p>
+            </article>
+            <article class="card phase">
+              <span class="tag coral">Phase 4</span>
+              <h3>World-scale catalog</h3>
+              <p>
+                Complete 324 authored records in reviewed batches, remaining five voices, 12 habitat
+                adapters, weather/tide/restoration weights, lineage art/audio, localization
+                validation.
+              </p>
+            </article>
+          </div>
+
+          <div class="grid-2" style="margin-top: 28px">
+            <article class="panel">
+              <h3>Phase exit criteria</h3>
+              <ol>
+                <li>Sandbox: reducers deterministic and all assists composable.</li>
+                <li>
+                  Terrace: twelve fish playable; five-player usability pass meets tutorial
+                  threshold.
+                </li>
+                <li>
+                  Durability: retry/disconnect tests pass; fresh-tab persistence verified
+                  in-browser.
+                </li>
+                <li>
+                  Catalog: 324-record validator passes; each habitat/lineage receives content
+                  review.
+                </li>
+              </ol>
+            </article>
+            <article class="panel">
+              <h3>Content batch review</h3>
+              <p>
+                Add fish in lineage batches of 18. Each batch gets a uniqueness read,
+                ecological-window audit, behavior simulation, accessibility timing check,
+                reward-economy check, asset/license verification, and journal copy edit before
+                enabling it in the catalog version.
+              </p>
+            </article>
+          </div>
+
+          <div class="panel" style="margin-top: 24px">
+            <h3>Non-goals</h3>
+            <div class="grid-3">
+              <ul>
+                <li>
+                  No copied fishing meter, fish, names, art, sounds, maps, UI, or progression from
+                  Stardew Valley.
+                </li>
+                <li>No PvP, leaderboards, real-time tournaments, or pay-to-win gear.</li>
+                <li>No real-world clock exclusives or permanently missable fish.</li>
+              </ul>
+              <ul>
+                <li>No rod durability, snapped-line item loss, injury, or shaming failure copy.</li>
+                <li>No per-frame Convex traffic or server-authoritative physics simulation.</li>
+                <li>No 324 bespoke code paths; fish are authored data over tested voices.</li>
+              </ul>
+              <ul>
+                <li>
+                  No aquarium breeding, genetic simulation, or online trading in the first release.
+                </li>
+                <li>
+                  No authentication work in this feature phase; retain current prototype player-key
+                  boundary.
+                </li>
+                <li>No requirement to catch every fish for story completion.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell">
+        <p class="eyebrow">Mosslight Terrace · Rippleweave fishing</p>
+        <p>
+          Standalone design artifact. Original cozy life-sim content; no external assets, scripts,
+          fonts, or runtime dependencies. Plan scope only—implementation follows the phased gates
+          above.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
