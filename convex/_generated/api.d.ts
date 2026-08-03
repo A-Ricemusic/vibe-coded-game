@@ -8,6 +8,8 @@
  * @module
  */
 
+import type * as crons from "../crons.js";
+import type * as fishing from "../fishing.js";
 import type * as model_validators from "../model/validators.js";
 import type * as saves from "../saves.js";
 
@@ -18,6 +20,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  crons: typeof crons;
+  fishing: typeof fishing;
   "model/validators": typeof model_validators;
   saves: typeof saves;
 }>;
